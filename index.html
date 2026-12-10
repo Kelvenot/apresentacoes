@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apresentações — Kelvenot</title>
+  <meta name="description" content="Catálogo centralizado de apresentações interativas em HTML, CSS e JS estático." />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta property="og:title" content="Apresentações — Kelvenot" />
+  <meta property="og:description" content="Catálogo centralizado de apresentações interativas em HTML, CSS e JS estático." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kelvenot.github.io/apresentacoes/" />
+  <link rel="icon" type="image/svg+xml" href="./shared/favicon.svg" />
   <style>
     :root {
       --bg: #0b0f19;
@@ -15,6 +22,8 @@
       --text-muted: #94a3b8;
       --accent: #6366f1;
       --accent-soft: rgba(99, 102, 241, 0.14);
+      --focus-ring: #a5b4fc;
+      --success: #34d399;
       --radius: 14px;
     }
 
@@ -99,6 +108,13 @@
       .orb {
         animation: none;
       }
+
+      .card,
+      .card-arrow,
+      .filter-chip,
+      .copy-link-btn {
+        transition: none;
+      }
     }
 
     .container {
@@ -110,7 +126,7 @@
     }
 
     header {
-      margin-bottom: 3rem;
+      margin-bottom: 2rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 2rem;
     }
@@ -141,13 +157,158 @@
       max-width: 620px;
     }
 
+    .catalog-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .controls-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      padding: 0.62rem 2.3rem 0.62rem 2.5rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .search-input:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .search-input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.45rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .search-clear:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 1px;
+      color: var(--text);
+    }
+
+    .search-clear[hidden] {
+      display: none;
+    }
+
+    .catalog-count {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.55);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      color: #e0e7ff;
+      background: var(--accent-soft);
+      border-color: rgba(99, 102, 241, 0.5);
+    }
+
+    .filter-chip:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       gap: 1.5rem;
     }
 
     .card {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -159,19 +320,51 @@
       padding: 1.5rem;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--card-accent, var(--accent)), transparent 85%);
+      opacity: 0.72;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
     }
 
     .card:hover {
       transform: translateY(-3px);
       background: var(--surface-hover);
       border-color: var(--border-hover);
+      border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 52%, rgba(255, 255, 255, 0.08));
+      box-shadow: 0 12px 28px -18px color-mix(in srgb, var(--card-accent, var(--accent)) 55%, transparent);
+    }
+
+    .card:hover::before,
+    .card:focus-visible::before {
+      opacity: 1;
+    }
+
+    .card:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .card[hidden] {
+      display: none;
     }
 
     .card-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-bottom: 0.9rem;
@@ -182,6 +375,11 @@
       padding: 0.2rem 0.6rem;
       border-radius: 6px;
       font-weight: 500;
+    }
+
+    .card-info {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .card h2 {
@@ -200,18 +398,119 @@
     .card-footer {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
       font-size: 0.875rem;
       font-weight: 600;
       color: #a5b4fc;
     }
 
-    .card-footer span {
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .card-arrow {
       margin-left: 0.4rem;
       transition: transform 0.2s ease;
     }
 
-    .card:hover .card-footer span {
+    .card:hover .card-arrow,
+    .card:focus-visible .card-arrow {
       transform: translateX(4px);
+    }
+
+    .copy-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .copy-link-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .copy-link-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      color: var(--text);
+    }
+
+    .copy-link-btn.is-copied {
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .copy-link-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-state p {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .empty-reset-btn {
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      background: var(--accent-soft);
+      color: #e0e7ff;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .empty-reset-btn:hover {
+      background: rgba(99, 102, 241, 0.24);
+      border-color: rgba(99, 102, 241, 0.65);
+    }
+
+    .empty-reset-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 2.5rem 1.15rem;
+      }
+
+      .search-box {
+        max-width: none;
+      }
     }
   </style>
 </head>
@@ -228,21 +527,246 @@
       <p>Repositório centralizado de apresentações interativas em HTML, CSS e JS estático.</p>
     </header>
 
+    <section class="catalog-controls" aria-label="Busca e filtros de apresentações">
+      <div class="controls-top">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="catalog-search"
+            class="search-input"
+            placeholder="Buscar por título, tema ou ano..."
+            aria-label="Buscar apresentações"
+            autocomplete="off"
+          />
+          <button type="button" id="search-clear" class="search-clear" aria-label="Limpar busca" hidden>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="catalog-count" class="catalog-count" aria-live="polite"></div>
+      </div>
+      <div id="filter-chips" class="filter-chips" role="group" aria-label="Filtrar por categoria"></div>
+    </section>
+
     <section class="grid" aria-label="Lista de apresentações">
-      <a class="card" href="./educa-digital/">
+      <a class="card" href="./educa-digital/" style="--card-accent: #38bdf8;">
         <div>
           <div class="card-meta">
             <span class="card-tag">Pitch / Produto</span>
-            <span>educa-digital/</span>
+            <span class="card-info">2026 · 15 slides</span>
           </div>
           <h2>Educa+ Digital</h2>
           <p>Apresentação do projeto Educa+ Digital — inclusão e segurança digital para o público 60+.</p>
         </div>
         <div class="card-footer">
-          Abrir apresentação <span>&rarr;</span>
+          <span class="card-cta">Abrir apresentação <span class="card-arrow" aria-hidden="true">&rarr;</span></span>
         </div>
       </a>
     </section>
+
+    <div id="empty-state" class="empty-state" hidden>
+      <p>Nenhuma apresentação encontrada para os filtros aplicados.</p>
+      <button type="button" id="empty-reset" class="empty-reset-btn">Limpar filtros</button>
+    </div>
   </main>
+
+  <script>
+    (() => {
+      const grid = document.querySelector('.grid');
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      const searchInput = document.getElementById('catalog-search');
+      const searchClear = document.getElementById('search-clear');
+      const chipsContainer = document.getElementById('filter-chips');
+      const countEl = document.getElementById('catalog-count');
+      const emptyState = document.getElementById('empty-state');
+      const emptyReset = document.getElementById('empty-reset');
+
+      let activeCategory = 'Todos';
+
+      const normalize = (value) =>
+        (value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+
+      const COPY_ICON =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+        '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
+        '</svg>';
+
+      const CHECK_ICON =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<polyline points="20 6 9 17 4 12"></polyline>' +
+        '</svg>';
+
+      const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Fallback below
+          }
+        }
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.top = '-9999px';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          return copied;
+        } catch (_) {
+          return false;
+        }
+      };
+
+      const cardEntries = cards.map((card) => {
+        const title = card.querySelector('h2')?.textContent.trim() || '';
+        const description = card.querySelector('p')?.textContent.trim() || '';
+        const tag = card.querySelector('.card-tag')?.textContent.trim() || '';
+        const info = card.querySelector('.card-info')?.textContent.trim() || '';
+        const href = card.getAttribute('href') || '';
+
+        const footer = card.querySelector('.card-footer');
+        if (footer && !footer.querySelector('.copy-link-btn')) {
+          if (!footer.querySelector('.card-cta')) {
+            const cta = document.createElement('span');
+            cta.className = 'card-cta';
+            while (footer.firstChild) {
+              cta.appendChild(footer.firstChild);
+            }
+            footer.appendChild(cta);
+          }
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'copy-link-btn';
+          copyBtn.setAttribute('aria-label', title ? `Copiar link de ${title}` : 'Copiar link da apresentação');
+          copyBtn.innerHTML = `${COPY_ICON}<span>Copiar link</span>`;
+
+          let resetTimer = null;
+          const handleCopy = async (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const absoluteUrl = new URL(href, window.location.href).href;
+            const ok = await copyText(absoluteUrl);
+            if (!ok) return;
+
+            copyBtn.classList.add('is-copied');
+            copyBtn.innerHTML = `${CHECK_ICON}<span>Copiado!</span>`;
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+              copyBtn.classList.remove('is-copied');
+              copyBtn.innerHTML = `${COPY_ICON}<span>Copiar link</span>`;
+            }, 2000);
+          };
+
+          copyBtn.addEventListener('click', handleCopy);
+          copyBtn.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              handleCopy(event);
+            }
+          });
+
+          footer.appendChild(copyBtn);
+        }
+
+        return {
+          element: card,
+          tag,
+          searchText: normalize([title, description, tag, info, href].join(' '))
+        };
+      });
+
+      const categories = ['Todos', ...Array.from(new Set(cardEntries.map((c) => c.tag).filter(Boolean)))];
+
+      const renderChips = () => {
+        chipsContainer.innerHTML = '';
+        categories.forEach((category) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-chip';
+          btn.textContent = category;
+          btn.setAttribute('aria-pressed', String(category === activeCategory));
+          btn.addEventListener('click', () => {
+            activeCategory = category;
+            Array.from(chipsContainer.children).forEach((chip) => {
+              chip.setAttribute('aria-pressed', String(chip.textContent === activeCategory));
+            });
+            applyFilters();
+          });
+          chipsContainer.appendChild(btn);
+        });
+      };
+
+      const formatCount = (visible, total, isFiltered) => {
+        const noun = total === 1 ? 'apresentação' : 'apresentações';
+        if (isFiltered) {
+          return `${visible} de ${total} ${noun}`;
+        }
+        return `${total} ${noun}`;
+      };
+
+      const applyFilters = () => {
+        const query = normalize(searchInput.value);
+        const isFiltered = query.length > 0 || activeCategory !== 'Todos';
+        searchClear.hidden = searchInput.value.length === 0;
+
+        let visibleCount = 0;
+        cardEntries.forEach((entry) => {
+          const matchesCategory = activeCategory === 'Todos' || entry.tag === activeCategory;
+          const matchesQuery = !query || entry.searchText.includes(query);
+          const visible = matchesCategory && matchesQuery;
+          entry.element.hidden = !visible;
+          if (visible) visibleCount += 1;
+        });
+
+        countEl.textContent = formatCount(visibleCount, cardEntries.length, isFiltered);
+        emptyState.hidden = visibleCount > 0;
+      };
+
+      const resetFilters = () => {
+        searchInput.value = '';
+        activeCategory = 'Todos';
+        Array.from(chipsContainer.children).forEach((chip) => {
+          chip.setAttribute('aria-pressed', String(chip.textContent === 'Todos'));
+        });
+        applyFilters();
+        searchInput.focus();
+      };
+
+      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && searchInput.value) {
+          searchInput.value = '';
+          applyFilters();
+        }
+      });
+
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+      });
+
+      emptyReset.addEventListener('click', resetFilters);
+
+      renderChips();
+      applyFilters();
+    })();
+  </script>
 </body>
 </html>
