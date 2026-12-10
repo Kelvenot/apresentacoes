@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="editorial-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modelagem Matemática: Evolução do Poder Computacional (Lei de Moore)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    :root {
+      --bg-canvas: #e9eff6;
+      --surface-card: rgba(255, 255, 255, 0.92);
+      --surface-elevated: #dfe7f1;
+      --border-subtle: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text-primary: #09152b;
+      --text-secondary: #1e293b;
+      --text-muted: #334155;
+      --accent-primary: #0f294a;
+      --accent-cyan: #0891b2;
+      --accent-cyan-deep: #0369a1;
+      --spotlight-color: rgba(3, 105, 161, 0.12);
+      --particle-rgb: 15, 41, 74;
+      --particle-accent-rgb: 14, 116, 144;
+
+      --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+      --font-mono: "Fira Code", Consolas, monospace;
+
+      --r-background-color: var(--bg-canvas);
+      --r-main-color: var(--text-primary);
+      --r-heading-color: var(--text-primary);
+      --r-heading-text-transform: none;
+      --r-main-font: var(--font-sans);
+      --r-heading-font: var(--font-heading);
+      --r-code-font: var(--font-mono);
+      --r-link-color: var(--accent-cyan-deep);
+      --r-link-color-hover: var(--accent-primary);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* Blindagem obrigatória contra fundo padrão do Reveal.js */
+    html, body, body.reveal-viewport {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-canvas) !important;
+      background-color: var(--bg-canvas) !important;
+      color: var(--text-primary) !important;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #bg-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    main.reveal, main.reveal.reveal-viewport {
+      position: relative;
+      z-index: 1;
+      background: transparent !important;
+      background-color: transparent !important;
+      color: var(--text-primary) !important;
+    }
+
+    .reveal .backgrounds,
+    .reveal .slide-background,
+    .reveal .slide-background-content {
+      background: transparent !important;
+      background-color: transparent !important;
+      pointer-events: none !important;
+      z-index: 0 !important;
+    }
+
+    .reveal .controls { color: var(--accent-primary); }
+
+    .reveal .slide-number {
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .reveal .progress span { background: var(--accent-cyan); }
+
+    /* Transição espacial fluida entre slides */
+    .reveal .slides {
+      text-align: left;
+      z-index: 2;
+    }
+
+    .reveal .slides > section {
+      height: 100%;
+      padding: 0;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Grid ancorado 1600x900: mantém o cabeçalho na mesma coordenada Y */
+    .slide-shell {
+      position: relative;
+      height: 100%;
+      padding: 64px 88px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .slide-shell.slide-hero {
+      grid-template-rows: 1fr;
+      align-content: center;
+      gap: 28px;
+    }
+
+    .slide-shell > * { min-width: 0; }
+
+    /* Escala Tipográfica Editorial */
+    .reveal h1, .reveal h2, .reveal h3 {
+      margin: 0;
+      font-family: var(--font-heading);
+      color: var(--accent-primary);
+      text-transform: none;
+      text-shadow: none;
+    }
+
+    .reveal h1 {
+      font-size: clamp(3rem, 4.4vw, 4.25rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+
+    .reveal h2 {
+      font-size: clamp(2rem, 2.8vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      max-width: 24ch;
+    }
+
+    .reveal h3 {
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .reveal p, .reveal li {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      max-width: 58ch;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan-deep);
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      font-size: 1.65rem;
+      line-height: 1.42;
+      color: var(--text-secondary);
+      max-width: 44ch;
+    }
+
+    .hero-rule {
+      width: 64px;
+      height: 3px;
+      background: var(--accent-cyan);
+      margin: 22px 0;
+    }
+
+    .accent { color: var(--accent-cyan-deep); font-weight: 600; }
+
+    .reveal section img, .reveal section svg {
+      max-height: 52vh;
+      max-width: 100%;
+      object-fit: contain;
+      border: none;
+      box-shadow: none;
+      background: transparent;
+      margin: 0;
+    }
+
+    /* Estruturas de Layout */
+    .split-55-45 {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 56px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+      align-items: start;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+
+    .rule-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 24px;
+    }
+
+    .rule-list li {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .rule-list strong {
+      display: block;
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* Superfícies SpotlightCard (React Bits Vanilla) */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      gap: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight-color),
+        transparent 65%
+      );
+    }
+
+    .spotlight-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -12px rgba(15, 41, 74, 0.12);
+    }
+    .spotlight-card:hover::before { opacity: 1; }
+
+    .kpi-value {
+      font-family: var(--font-heading);
+      font-size: clamp(3.2rem, 5vw, 4.6rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.04em;
+      color: var(--accent-primary);
+      line-height: 1;
+    }
+
+    .kpi-value.cyan { color: var(--accent-cyan-deep); }
+
+    .kpi-label {
+      font-size: 1.28rem;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .formula-line {
+      padding: 12px 0 12px 22px;
+      border-left: 3px solid var(--accent-cyan);
+      font-size: 1.65rem;
+      color: var(--text-primary);
+    }
+
+    .formula-legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-size: 1.12rem;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .formula-legend.compact {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+
+    .formula-legend-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .formula-sym {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-cyan-deep);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Tabelas limpas sem peso visual */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.28rem;
+    }
+
+    .data-table th {
+      color: var(--accent-primary);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1.12rem;
+      letter-spacing: 0.02em;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 2px solid var(--accent-primary);
+    }
+
+    .data-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+
+    .data-table tbody tr {
+      transition: background-color 0.2s ease;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: rgba(8, 145, 178, 0.04);
+    }
+
+    .proc-cell {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .reveal section img.proc-thumb {
+      width: 46px;
+      height: 46px;
+      max-height: 46px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      flex-shrink: 0;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease;
+    }
+
+    .data-table tbody tr:hover img.proc-thumb {
+      transform: scale(1.08);
+      border-color: var(--accent-cyan);
+    }
+
+    [data-interactive] {
+      position: relative;
+      z-index: 5;
+      pointer-events: auto;
+    }
+
+    .proc-row {
+      position: relative;
+      z-index: 5;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .data-table tbody tr.proc-row:hover {
+      background-color: rgba(3, 105, 161, 0.08);
+    }
+
+    .proc-expand-btn {
+      position: relative;
+      z-index: 5;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .proc-row:hover .proc-expand-btn,
+    .proc-expand-btn:hover,
+    .proc-expand-btn:focus-visible {
+      background: var(--accent-cyan-deep);
+      border-color: var(--accent-cyan-deep);
+      color: #ffffff;
+      outline: none;
+    }
+
+    /* Drawer interativo de detalhes do processador (montado no body para isolar do transform do Reveal) */
+    .proc-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 88px;
+      background: rgba(9, 21, 43, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .proc-drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .proc-drawer-card {
+      position: relative;
+      width: 100%;
+      max-width: 1020px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-shadow: 0 24px 60px -16px rgba(9, 21, 43, 0.28);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 36px;
+      align-items: center;
+      user-select: text;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .proc-drawer-backdrop.is-open .proc-drawer-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .proc-drawer-media {
+      margin: 0;
+      display: grid;
+      justify-items: center;
+    }
+
+    img.proc-drawer-img {
+      width: 220px;
+      height: 220px;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      display: block;
+    }
+
+    .proc-drawer-credit {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      line-height: 1.35;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 10px;
+      max-width: 240px;
+    }
+
+    .proc-drawer-meta {
+      display: grid;
+      gap: 12px;
+    }
+
+    .proc-drawer-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-cyan-deep);
+    }
+
+    .proc-drawer-title {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .proc-drawer-specs {
+      font-family: var(--font-mono);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      padding: 12px 16px;
+      background: var(--bg-canvas);
+      border-left: 3px solid var(--accent-cyan-deep);
+      border-radius: 6px;
+    }
+
+    .proc-drawer-cap {
+      font-size: 1.32rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .proc-drawer-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .proc-drawer-close:hover,
+    .proc-drawer-close:focus-visible {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+      outline: none;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table td.num, .data-table th.num { text-align: right; font-family: var(--font-mono); }
+    .data-table td.strong { color: var(--text-primary); font-weight: 600; }
+    .data-table td.highlight { color: var(--accent-cyan-deep); font-weight: 700; }
+
+    .ref-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .ref-list li {
+      max-width: none;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 1.2rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .ref-list li:first-child { border-top: none; padding-top: 0; }
+    .ref-list strong { color: var(--text-primary); }
+    .ref-url {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      color: var(--accent-cyan-deep);
+    }
+
+    .slide-footer {
+      font-family: var(--font-mono);
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding-top: 4px;
+      opacity: 0.88;
+    }
+
+    /* Coreografia de Entrada React Bits Vanilla (BlurText + Stagger) */
+    [data-blur-text] .rb-word {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(10px);
+      transition:
+        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--word-index, 0) * 48ms);
+    }
+
+    section.present [data-blur-text].is-revealed .rb-word {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    [data-stagger] > :not([data-blur-text]) {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(130ms + var(--stagger-index, 0) * 95ms);
+    }
+
+    section.present [data-stagger].is-revealed > :not([data-blur-text]) {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animações progressivas de SVG (desenho de curvas e diagramas) */
+    .svg-draw-path {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    section.present .is-revealed .svg-draw-path {
+      stroke-dashoffset: 0;
+    }
+
+    .svg-node {
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+
+    section.present .is-revealed .svg-node {
+      opacity: 1;
+    }
+
+    .exp-line-draw {
+      stroke-dasharray: 960;
+      stroke-dashoffset: 960;
+      transition: stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+    }
+
+    section.present .is-revealed .exp-line-draw {
+      stroke-dashoffset: 0;
+    }
+
+    .lin-line-fade {
+      opacity: 0;
+      transition: opacity 0.9s ease 520ms;
+    }
+
+    section.present .is-revealed .lin-line-fade {
+      opacity: 1;
+    }
+
+    .chart-point {
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      transition-delay: calc(280ms + var(--pt-i, 0) * 85ms);
+    }
+
+    section.present .is-revealed .chart-point {
+      opacity: 1;
+    }
+
+    @keyframes pulseSwitch {
+      0%, 45% { fill: #94a3b8; }
+      55%, 100% { fill: #0891b2; }
+    }
+
+    .transistor-dot {
+      animation: pulseSwitch 2.4s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+
+    section.present .transistor-dot {
+      animation-play-state: running;
+    }
+
+    .katex { font-size: 1.05em; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal .slides > section,
+      [data-blur-text] .rb-word,
+      [data-stagger] > :not([data-blur-text]),
+      .spotlight-card,
+      .svg-draw-path,
+      .svg-node,
+      .exp-line-draw,
+      .lin-line-fade,
+      .chart-point { transition: none !important; }
+      [data-blur-text] .rb-word,
+      [data-stagger] > :not([data-blur-text]),
+      .svg-node,
+      .lin-line-fade,
+      .chart-point {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+      .svg-draw-path,
+      .exp-line-draw {
+        stroke-dashoffset: 0 !important;
+      }
+      .transistor-dot {
+        animation: none !important;
+      }
+    }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      [data-blur-text] .rb-word,
+      [data-stagger] > :not([data-blur-text]),
+      .svg-node,
+      .lin-line-fade,
+      .chart-point {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+      .svg-draw-path,
+      .exp-line-draw {
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-particles" aria-hidden="true"></canvas>
+
+  <main class="reveal">
+    <div class="slides">
+
+      <!-- 1. CAPA (PARTE 1 · PESSOA 1) -->
+      <section data-bg-mode="constellation">
+        <article class="slide-shell slide-hero">
+          <header data-stagger>
+            <p class="eyebrow">Modelagem Matemática Aplicada · Parte 1 &amp; Parte 2</p>
+            <h1 data-blur-text>Modelagem Matemática: Evolução do Poder Computacional</h1>
+            <div class="hero-rule"></div>
+            <p class="lead">Análise da Lei de Moore usando Regressão Linear e Exponencial</p>
+          </header>
+        </article>
+        <aside class="notes">
+          [Parte 1 — Pessoa 1] Abertura da apresentação sobre Modelagem Matemática Aplicada. Apresente a dupla e o objetivo central: investigar como o número de transistores por microprocessador evoluiu de 1971 a 2020 e comparar qual função matemática — linear ou exponencial — descreve melhor a Lei de Moore.
+        </aside>
+      </section>
+
+      <!-- 2. CONTEXTUALIZAÇÃO (PARTE 1 · PESSOA 1) -->
+      <section data-bg-mode="calm">
+        <article class="slide-shell">
+          <header>
+            <h2 data-blur-text>Lei de Moore descreve duplicação bienal de transistores</h2>
+          </header>
+          <div class="split-55-45" data-stagger>
+            <ul class="rule-list">
+              <li>
+                <strong>Modelagem matemática</strong>
+                Traduz fenômenos reais em funções para explicar e prever.
+              </li>
+              <li>
+                <strong>Observação empírica (1965)</strong>
+                Densidade de transistores dobra a cada ~2 anos.
+              </li>
+            </ul>
+            <aside class="spotlight-card">
+              <span class="kpi-value cyan" data-count-to="2" data-count-prefix="~" data-count-suffix=" anos">~2 anos</span>
+              <span class="kpi-label">Tendência da indústria (não é uma lei física)</span>
+            </aside>
+          </div>
+          <footer class="slide-footer">
+            <span>Moore (1965) · Roser, Ritchie &amp; Mathieu / Our World in Data (2023)</span>
+          </footer>
+        </article>
+        <aside class="notes">
+          [Parte 1 — Pessoa 1] Comece definindo modelagem matemática: é o processo de traduzir um fenômeno do mundo real em uma função ou equação para compreendê-lo e fazer previsões. Em seguida, apresente a Lei de Moore: em 1965, Gordon Moore observou que o número de transistores em um chip dobrava aproximadamente a cada dois anos. Reforce que não se trata de uma lei física da natureza (como a gravidade), mas de uma tendência empírica e meta da indústria de semicondutores.
+        </aside>
+      </section>
+
+      <!-- 3. O QUE É E COMO FUNCIONA UM PROCESSADOR (PARTE 1 · PESSOA 1) -->
+      <section data-bg-mode="flow">
+        <article class="slide-shell">
+          <header>
+            <h2 data-blur-text>Processadores executam bilhões de operações com chaves 0 e 1</h2>
+          </header>
+          <div class="split-55-45" data-stagger>
+            <ul class="rule-list">
+              <li>
+                <strong>Transistores como chaves</strong>
+                Interruptores microscópicos alternam corrente elétrica entre 0 e 1.
+              </li>
+              <li>
+                <strong>Ciclo contínuo da CPU</strong>
+                Busca, decodifica e executa instruções em nanossegundos.
+              </li>
+            </ul>
+            <figure style="margin: 0; width: 100%;">
+              <svg viewBox="0 0 520 380" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: auto; max-height: 50vh; display: block;" role="img" aria-label="Diagrama do ciclo Busca, Decodificação e Execução da CPU e chaveamento 0 e 1 do transistor">
+                <defs>
+                  <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2" />
+                  </marker>
+                </defs>
+
+                <!-- Ciclo Fetch -> Decode -> Execute -->
+                <path class="svg-draw-path" style="transition-delay: 220ms;" d="M 326 84 C 398 112, 424 162, 408 206" fill="none" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arrow-cyan)" />
+                <path class="svg-draw-path" style="transition-delay: 460ms;" d="M 328 248 L 192 248" fill="none" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arrow-cyan)" />
+                <path class="svg-draw-path" style="transition-delay: 700ms;" d="M 112 206 C 96 162, 122 112, 194 84" fill="none" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arrow-cyan)" />
+
+                <!-- Nó 1: Busca (Fetch) -->
+                <g class="svg-node" style="transition-delay: 140ms;">
+                  <rect x="180" y="34" width="160" height="64" rx="12" fill="#ffffff" stroke="#0f294a" stroke-width="1.8" />
+                  <text x="260" y="61" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#0f294a">1. Busca (Fetch)</text>
+                  <text x="260" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#1e293b">Lê instrução da memória</text>
+                </g>
+
+                <!-- Nó 2: Decodificação (Decode) -->
+                <g class="svg-node" style="transition-delay: 380ms;">
+                  <rect x="330" y="210" width="170" height="64" rx="12" fill="#ffffff" stroke="#0891b2" stroke-width="1.8" />
+                  <text x="415" y="237" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#0369a1">2. Decodifica (Decode)</text>
+                  <text x="415" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#1e293b">Interpreta a operação</text>
+                </g>
+
+                <!-- Nó 3: Execução (Execute) -->
+                <g class="svg-node" style="transition-delay: 620ms;">
+                  <rect x="20" y="210" width="170" height="64" rx="12" fill="#ffffff" stroke="#0f294a" stroke-width="1.8" />
+                  <text x="105" y="237" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#0f294a">3. Executa (Execute)</text>
+                  <text x="105" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#1e293b">Calcula em bits (ULA)</text>
+                </g>
+
+                <!-- Centro: Pulso de Clock -->
+                <g class="svg-node" style="transition-delay: 500ms;">
+                  <text x="260" y="164" text-anchor="middle" font-family="Fira Code, monospace" font-size="12" font-weight="600" fill="#0369a1">BILHÕES DE CICLOS / SEG</text>
+                </g>
+
+                <!-- Base: Transistor 0 / 1 -->
+                <g class="svg-node" style="transition-delay: 760ms;">
+                  <rect x="40" y="306" width="440" height="58" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+                  <text x="66" y="331" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0f294a">Transistor = Chave Binária</text>
+                  <text x="66" y="350" font-family="Fira Code, monospace" font-size="12" fill="#1e293b">Corte (0) ↔ Condução (1)</text>
+                  <circle class="transistor-dot" cx="378" cy="335" r="8" />
+                  <text x="398" y="340" font-family="Fira Code, monospace" font-size="13" font-weight="600" fill="#0f294a">0 / 1</text>
+                </g>
+              </svg>
+            </figure>
+          </div>
+        </article>
+        <aside class="notes">
+          [Parte 1 — Pessoa 1] Antes de olhar os números, explique brevemente o que é um processador (CPU): é o cérebro do computador responsável por executar todas as instruções dos programas. Ele é formado por transistores — interruptores microscópicos que ligam e desligam a passagem de corrente elétrica, representando os bits 0 e 1. Quanto mais transistores cabem no chip, mais operações ele realiza em paralelo no ciclo contínuo de Busca (Fetch), Decodificação (Decode) e Execução (Execute), bilhões de vezes por segundo.
+        </aside>
+      </section>
+
+      <!-- 4. ORGANIZAÇÃO DOS DADOS (PARTE 1 · PESSOA 1) -->
+      <section data-bg-mode="flow">
+        <article class="slide-shell">
+          <header>
+            <h2 data-blur-text>Série histórica atravessa sete ordens de grandeza</h2>
+          </header>
+          <div data-stagger data-interactive>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Processador</th>
+                  <th class="num">Ano</th>
+                  <th class="num">t = ano − 1971</th>
+                  <th class="num">Transistores (y)</th>
+                  <th class="num">Especificações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="proc-row" data-proc="4004">
+                  <td class="strong">
+                    <div class="proc-cell">
+                      <img class="proc-thumb" src="assets/processors/4004.jpg" alt="Intel 4004 (1971)" />
+                      <span>Intel 4004</span>
+                    </div>
+                  </td>
+                  <td class="num">1971</td>
+                  <td class="num">0</td>
+                  <td class="num highlight">2.300</td>
+                  <td class="num"><button type="button" class="proc-expand-btn" aria-expanded="false" aria-controls="proc-drawer">+ Detalhes</button></td>
+                </tr>
+                <tr class="proc-row" data-proc="286">
+                  <td class="strong">
+                    <div class="proc-cell">
+                      <img class="proc-thumb" src="assets/processors/286.jpg" alt="Intel 286 (1982)" />
+                      <span>Intel 286</span>
+                    </div>
+                  </td>
+                  <td class="num">1982</td>
+                  <td class="num">11</td>
+                  <td class="num highlight">134 mil</td>
+                  <td class="num"><button type="button" class="proc-expand-btn" aria-expanded="false" aria-controls="proc-drawer">+ Detalhes</button></td>
+                </tr>
+                <tr class="proc-row" data-proc="pentium">
+                  <td class="strong">
+                    <div class="proc-cell">
+                      <img class="proc-thumb" src="assets/processors/pentium.jpg" alt="Intel Pentium (1993)" />
+                      <span>Pentium</span>
+                    </div>
+                  </td>
+                  <td class="num">1993</td>
+                  <td class="num">22</td>
+                  <td class="num highlight">3,1 milhões</td>
+                  <td class="num"><button type="button" class="proc-expand-btn" aria-expanded="false" aria-controls="proc-drawer">+ Detalhes</button></td>
+                </tr>
+                <tr class="proc-row" data-proc="pentium4">
+                  <td class="strong">
+                    <div class="proc-cell">
+                      <img class="proc-thumb" src="assets/processors/pentium4.jpg" alt="Intel Pentium 4 (2004)" />
+                      <span>Pentium 4</span>
+                    </div>
+                  </td>
+                  <td class="num">2004</td>
+                  <td class="num">33</td>
+                  <td class="num highlight">125 milhões</td>
+                  <td class="num"><button type="button" class="proc-expand-btn" aria-expanded="false" aria-controls="proc-drawer">+ Detalhes</button></td>
+                </tr>
+                <tr class="proc-row" data-proc="haswell-e">
+                  <td class="strong">
+                    <div class="proc-cell">
+                      <img class="proc-thumb" src="assets/processors/haswell-e.jpg" alt="Intel Core i7 Haswell-E (2014)" />
+                      <span>Core i7 Haswell-E</span>
+                    </div>
+                  </td>
+                  <td class="num">2014</td>
+                  <td class="num">43</td>
+                  <td class="num highlight">2,6 bilhões</td>
+                  <td class="num"><button type="button" class="proc-expand-btn" aria-expanded="false" aria-controls="proc-drawer">+ Detalhes</button></td>
+                </tr>
+                <tr class="proc-row" data-proc="m1">
+                  <td class="strong">
+                    <div class="proc-cell">
+                      <img class="proc-thumb" src="assets/processors/m1.jpg" alt="Apple M1 (2020)" />
+                      <span>Apple M1</span>
+                    </div>
+                  </td>
+                  <td class="num">2020</td>
+                  <td class="num">49</td>
+                  <td class="num highlight">16 bilhões</td>
+                  <td class="num"><button type="button" class="proc-expand-btn" aria-expanded="false" aria-controls="proc-drawer">+ Detalhes</button></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="formula-legend compact" aria-label="Legenda dos símbolos da comparação">
+              <div class="formula-legend-item"><span class="formula-sym">$R^2$</span><span>Nota de ajuste ($0$ a $1$)</span></div>
+              <div class="formula-legend-item"><span class="formula-sym">$f_L(t)$</span><span>Modelo linear ($at+b$)</span></div>
+              <div class="formula-legend-item"><span class="formula-sym">$f_E(t)$</span><span>Exponencial ($Ae^{kt}$)</span></div>
+              <div class="formula-legend-item"><span class="formula-sym">$t$</span><span>Anos desde 1971 ($59=2030$)</span></div>
+            </div>
+          </div>
+          <footer class="slide-footer">
+            <span>Our World in Data / Rupp (2022) · Apple Newsroom (2020)</span>
+          </footer>
+        </article>
+        <aside class="notes">
+          [Parte 1 — Pessoa 1] Apresente os 6 processadores selecionados entre 1971 e 2020. Explique a mudança de variável t = ano - 1971: ancorar o Intel 4004 em t = 0 (2.300 transistores) até o Apple M1 em t = 49 (16 bilhões) simplifica os cálculos e evita trabalhar com expoentes gigantescos como e^(2020). Destaque que saímos de milhares para bilhões — quase sete ordens de grandeza em 49 anos.
+        </aside>
+      </section>
+
+      <!-- 5. MODELO LINEAR (PARTE 1 · PESSOA 1) -->
+      <section data-bg-mode="calm">
+        <article class="slide-shell">
+          <header>
+            <h2 data-blur-text>Taxa constante falha entre milhares e bilhões</h2>
+          </header>
+          <div class="split-55-45" data-stagger>
+            <div style="display: grid; gap: 18px;">
+              <div class="formula-line">
+                $$f_L(t) = a\,t + b$$
+              </div>
+              <div class="formula-legend" aria-label="Legenda das variáveis do modelo linear">
+                <div class="formula-legend-item"><span class="formula-sym">$f_L(t)$</span><span>Transistores estimados</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$t$</span><span>Anos após 1971 ($\text{ano}-1971$)</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$a$</span><span>Acréscimo fixo anual</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$b$</span><span>Valor inicial em $t=0$</span></div>
+              </div>
+              <ul class="rule-list">
+                <li>
+                  <strong>Coeficientes por mínimos quadrados</strong>
+                  $a \approx 2{,}28 \times 10^8/\text{ano}$ · $b \approx -2{,}89 \times 10^9$
+                </li>
+                <li>
+                  <strong>Inconsistência estrutural</strong>
+                  Acréscimo fixo anual gera valor negativo em $t = 0$.
+                </li>
+              </ul>
+            </div>
+            <aside class="spotlight-card">
+              <span class="kpi-value" data-count-to="0.454" data-count-decimals="3">0,454</span>
+              <span class="kpi-label">Coeficiente de determinação ($R^2$) insuficiente</span>
+            </aside>
+          </div>
+        </article>
+        <aside class="notes">
+          [Parte 1 — Pessoa 1] Pelo método dos mínimos quadrados, a reta ajustada gera a ≈ 2,28 × 10⁸ transistores/ano e b ≈ -2,89 × 10⁹. Aponte o erro inicial negativo: em 1971 (t = 0), o modelo prevê quase -3 bilhões de transistores, o que é fisicamente impossível, além de ter um R² baixo (0,454). Transição: "Como um crescimento linear constante não acompanha saltos multiplicativos, passo a palavra para a Parte 2, que apresenta o modelo exponencial."
+        </aside>
+      </section>
+
+      <!-- 6. MODELO EXPONENCIAL (PARTE 2 · PESSOA 2) -->
+      <section data-bg-mode="flow">
+        <article class="slide-shell">
+          <header>
+            <h2 data-blur-text>Linearização logarítmica captura 37,55% de crescimento anual</h2>
+          </header>
+          <div class="split-55-45" data-stagger>
+            <div style="display: grid; gap: 18px;">
+              <div class="formula-line">
+                $$\ln y = \ln A + k\,t \implies f_E(t) = A \cdot e^{k t}$$
+              </div>
+              <div class="formula-legend" aria-label="Legenda das variáveis do modelo exponencial">
+                <div class="formula-legend-item"><span class="formula-sym">$y, f_E(t)$</span><span>Transistores no tempo $t$</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$A$</span><span>Base inicial em 1971 ($t=0$)</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$k$</span><span>Taxa contínua anual ($0{,}3188$)</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$e$</span><span>Base natural ($\approx 2{,}718$)</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$\ln y$</span><span>Log natural (lineariza)</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$t$</span><span>Anos após 1971 ($\text{ano}-1971$)</span></div>
+              </div>
+              <ul class="rule-list">
+                <li>
+                  <strong>Parâmetros ajustados</strong>
+                  $A \approx 2.950{,}8$ · $k \approx 0{,}3188\text{ ano}^{-1}$
+                </li>
+                <li>
+                  <strong>Tempo de duplicação ($\ln 2 / k$)</strong>
+                  Aproximadamente $2{,}17$ anos entre gerações.
+                </li>
+              </ul>
+            </div>
+            <aside class="spotlight-card">
+              <span class="kpi-value cyan" data-count-to="37.55" data-count-decimals="2" data-count-suffix="%">37,55%</span>
+              <span class="kpi-label">Taxa anual equivalente ($e^k - 1$) · $R^2 = 0{,}999$</span>
+            </aside>
+          </div>
+        </article>
+        <aside class="notes">
+          [Parte 2 — Pessoa 2] Retome a fala explicando por que usamos o logaritmo natural ln(y): ao aplicar ln dos dois lados de y = A·e^(kt), transformamos uma curva exponencial em uma reta ln(y) = ln(A) + kt, permitindo aplicar regressão linear simples nos dados transformados. A regressão resulta em A ≈ 2.950,8 (muito próximo dos 2.300 reais de 1971) e k ≈ 0,3188/ano. Isso equivale a uma taxa de crescimento anual de 37,55% (e^k - 1) e duplicação a cada 2,17 anos — confirmando a Lei de Moore.
+        </aside>
+      </section>
+
+      <!-- 7. ANÁLISE GRÁFICA (PARTE 2 · PESSOA 2) -->
+      <section data-bg-mode="constellation">
+        <article class="slide-shell">
+          <header>
+            <h2 data-blur-text>Escala logarítmica evidencia aderência exponencial até 2030</h2>
+          </header>
+          <figure data-stagger style="margin: 0; width: 100%;">
+            <svg viewBox="0 0 1120 455" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: auto; max-height: 52vh; display: block;" role="img" aria-label="Gráfico comparativo em escala logarítmica dos modelos linear e exponencial até 2030">
+              <g stroke="#cbd5e1" stroke-width="1">
+                <line x1="110" y1="395" x2="1060" y2="395" />
+                <line x1="110" y1="315.2" x2="1060" y2="315.2" />
+                <line x1="110" y1="235.4" x2="1060" y2="235.4" />
+                <line x1="110" y1="155.7" x2="1060" y2="155.7" />
+                <line x1="110" y1="75.9" x2="1060" y2="75.9" />
+                <line x1="110" y1="36" x2="1060" y2="36" />
+              </g>
+
+              <line x1="110" y1="36" x2="110" y2="395" stroke="#1e293b" stroke-width="1.6" />
+              <line x1="110" y1="395" x2="1060" y2="395" stroke="#1e293b" stroke-width="1.6" />
+
+              <rect x="879" y="36" width="181" height="359" fill="#0891b2" fill-opacity="0.07" />
+              <line x1="879" y1="36" x2="879" y2="395" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 5" />
+              <text x="969" y="378" text-anchor="middle" font-family="Fira Code, monospace" font-size="14" fill="#0369a1" font-weight="600">PROJEÇÃO 2020–2030</text>
+
+              <g font-family="Fira Code, monospace" font-size="15" fill="#1e293b" text-anchor="end">
+                <text x="98" y="399">10³ (1 mil)</text>
+                <text x="98" y="319">10⁵ (100 mil)</text>
+                <text x="98" y="239">10⁷ (10 mi)</text>
+                <text x="98" y="160">10⁹ (1 bi)</text>
+                <text x="98" y="80">10¹¹ (100 bi)</text>
+                <text x="98" y="40">10¹² (1 tri)</text>
+              </g>
+
+              <g font-family="Fira Code, monospace" font-size="15" fill="#1e293b" text-anchor="middle">
+                <text x="140.2" y="422">t=0 (1971)</text>
+                <text x="291.0" y="422">t=10</text>
+                <text x="441.7" y="422">t=20</text>
+                <text x="592.5" y="422">t=30</text>
+                <text x="743.3" y="422">t=40</text>
+                <text x="879.0" y="422">t=49 (2020)</text>
+                <text x="1029.8" y="422" fill="#0369a1" font-weight="600">t=59 (2030)</text>
+              </g>
+
+              <polyline
+                class="lin-line-fade"
+                fill="none"
+                stroke="#475569"
+                stroke-width="2.5"
+                stroke-dasharray="7 5"
+                points="331.1,261.8 336.2,199.5 351.3,176.1 366.3,166.5 396.5,155.8 441.7,146.7 517.1,137.7 592.5,131.8 667.9,127.4 743.3,124.0 818.7,121.0 879.0,119.0 954.4,116.8 1029.8,114.8"
+              />
+
+              <line class="exp-line-draw" x1="140.2" y1="376.3" x2="1029.8" y2="50.4" stroke="#0891b2" stroke-width="3.2" />
+
+              <g fill="#0f294a" stroke="#ffffff" stroke-width="2">
+                <circle class="chart-point" style="--pt-i: 0;" cx="140.2" cy="380.6" r="6" />
+                <circle class="chart-point" style="--pt-i: 1;" cx="306.0" cy="310.2" r="6" />
+                <circle class="chart-point" style="--pt-i: 2;" cx="471.9" cy="255.7" r="6" />
+                <circle class="chart-point" style="--pt-i: 3;" cx="637.8" cy="191.7" r="6" />
+                <circle class="chart-point" style="--pt-i: 4;" cx="788.6" cy="139.1" r="6" />
+                <circle class="chart-point" style="--pt-i: 5;" cx="879.0" cy="107.6" r="6" />
+              </g>
+
+              <circle class="chart-point" style="--pt-i: 6;" cx="1029.8" cy="50.4" r="6.5" fill="#0891b2" stroke="#ffffff" stroke-width="2" />
+              <circle class="chart-point" style="--pt-i: 6;" cx="1029.8" cy="114.8" r="5.5" fill="#475569" stroke="#ffffff" stroke-width="2" />
+
+              <g font-family="Inter, sans-serif" font-size="15" fill="#09152b" font-weight="500">
+                <text x="152" y="385">4004</text>
+                <text x="295" y="301" text-anchor="end">286</text>
+                <text x="484" y="264">Pentium</text>
+                <text x="650" y="200">Pentium 4</text>
+                <text x="798" y="160">Haswell-E</text>
+                <text x="868" y="96" text-anchor="end">Apple M1 (16 bi)</text>
+                <text x="1018" y="45" text-anchor="end" fill="#0369a1" font-weight="700">435,5 bi (Exp. 2030)</text>
+                <text x="1018" y="142" text-anchor="end" fill="#1e293b" font-weight="600">10,6 bi (Lin. 2030)</text>
+              </g>
+
+              <g transform="translate(134, 52)">
+                <rect x="0" y="0" width="335" height="92" rx="8" fill="#ffffff" fill-opacity="0.96" stroke="#94a3b8" />
+                <circle cx="20" cy="24" r="5" fill="#0f294a" />
+                <text x="34" y="29" font-family="Inter, sans-serif" font-size="15" fill="#09152b">Dados reais (1971–2020)</text>
+                <line x1="12" y1="49" x2="28" y2="49" stroke="#0891b2" stroke-width="3" />
+                <text x="34" y="54" font-family="Inter, sans-serif" font-size="15" fill="#0369a1" font-weight="600">Exponencial f_E(t) = A·e^(kt)</text>
+                <line x1="12" y1="74" x2="28" y2="74" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 4" />
+                <text x="34" y="79" font-family="Inter, sans-serif" font-size="15" fill="#1e293b">Linear f_L(t) = at + b</text>
+              </g>
+            </svg>
+          </figure>
+        </article>
+        <aside class="notes">
+          [Parte 2 — Pessoa 2] Explique o gráfico em escala logarítmica de base 10: no eixo vertical, cada degrau multiplica a quantidade anterior por 10 (de mil para 100 mil, 10 milhões, 1 bilhão...). Nessa escala, o modelo exponencial vira uma reta perfeita que passa sobre os 6 chips reais, enquanto a curva tracejada do modelo linear só entra no gráfico após t ≈ 12,65 e fica muito abaixo. Na projeção para 2030 (t = 59), o modelo exponencial prevê 435,5 bilhões de transistores, contra apenas 10,6 bilhões do linear.
+        </aside>
+      </section>
+
+      <!-- 8. COMPARAÇÃO DOS RESULTADOS (PARTE 2 · PESSOA 2) -->
+      <section data-bg-mode="calm">
+        <article class="slide-shell">
+          <header>
+            <h2 data-blur-text>Modelo exponencial supera o linear em R² e projeção</h2>
+          </header>
+          <div data-stagger>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Critério</th>
+                  <th>Modelo Linear $f_L(t)$</th>
+                  <th>Modelo Exponencial $f_E(t)$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="strong">Coeficiente $R^2$</td>
+                  <td class="num">0,4542</td>
+                  <td class="num highlight">0,9989 (ln y) · 0,9811 (y)</td>
+                </tr>
+                <tr>
+                  <td class="strong">Estimativa em 1971 ($t = 0$)</td>
+                  <td class="num">−2,89 bilhões</td>
+                  <td class="num highlight">2.951 transistores</td>
+                </tr>
+                <tr>
+                  <td class="strong">Projeção para 2030 ($t = 59$)</td>
+                  <td class="num">10,57 bilhões</td>
+                  <td class="num highlight">435,5 bilhões</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="formula-legend compact" aria-label="Legenda dos símbolos da comparação">
+              <div class="formula-legend-item"><span class="formula-sym">$R^2$</span><span>Nota de ajuste ($0$ a $1$)</span></div>
+              <div class="formula-legend-item"><span class="formula-sym">$f_L(t)$</span><span>Modelo linear ($at+b$)</span></div>
+              <div class="formula-legend-item"><span class="formula-sym">$f_E(t)$</span><span>Exponencial ($Ae^{kt}$)</span></div>
+              <div class="formula-legend-item"><span class="formula-sym">$t$</span><span>Anos desde 1971 ($59=2030$)</span></div>
+            </div>
+          </div>
+        </article>
+        <aside class="notes">
+          [Parte 2 — Pessoa 2] Apresente o R² de forma intuitiva como uma "nota" de 0 a 1 de aderência aos dados reais: o modelo linear tira 0,45, enquanto o exponencial alcança 0,999 na forma linearizada (e 0,981 na escala original). Reforce o contraste na estimativa inicial de 1971 (-2,89 bilhões contra 2.951 transistores) e na projeção para 2030 (t = 59): 10,57 bilhões no linear — menor que o Apple M1 de 2020 — frente a 435,5 bilhões no exponencial.
+        </aside>
+      </section>
+
+      <!-- 9. CONCLUSÃO E LIMITES FÍSICOS (PARTE 2 · PESSOA 2) -->
+      <section data-bg-mode="calm">
+        <article class="slide-shell">
+          <header>
+            <h2 data-blur-text>Limites quânticos conduzem ao modelo logístico de Verhulst</h2>
+          </header>
+          <div class="split-55-45" data-stagger>
+            <ul class="rule-list">
+              <li>
+                <strong>Tendência histórica validada</strong>
+                Modelo exponencial descreve com precisão 1971–2020.
+              </li>
+              <li>
+                <strong>Desaceleração física futura</strong>
+                Limites térmicos e quânticos do silício impõem saturação em S.
+              </li>
+            </ul>
+            <aside class="spotlight-card">
+              <p class="eyebrow" style="margin: 0;">Modelo Logístico (Verhulst)</p>
+              <div style="font-size: 1.4rem; color: var(--text-primary); padding: 4px 0;">
+                $$P(t) = \frac{K}{1 + C\,e^{-rt}}$$
+              </div>
+              <div class="formula-legend" style="margin-top: 4px;" aria-label="Legenda das variáveis do modelo logístico">
+                <div class="formula-legend-item"><span class="formula-sym">$P(t)$</span><span>Transistores em $t$</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$K$</span><span>Teto físico do silício</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$C$</span><span>Posição inicial</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$r$</span><span>Taxa intrínseca</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$e$</span><span>Base natural ($\approx 2{,}718$)</span></div>
+                <div class="formula-legend-item"><span class="formula-sym">$t$</span><span>Anos após 1971</span></div>
+              </div>
+            </aside>
+          </div>
+        </article>
+        <aside class="notes">
+          [Parte 2 — Pessoa 2] Conclua reforçando que o modelo exponencial explica com alta precisão a trajetória histórica de 1971 a 2020, mas o crescimento infinito não existe no mundo físico: o tamanho atômico do silício, o tunelamento quântico de elétrons e a dissipação térmica tendem a desacelerar o ritmo futuro, conduzindo naturalmente ao modelo logístico de Verhulst (curva em S) com capacidade limite K.
+        </aside>
+      </section>
+
+      <!-- 10. REFERÊNCIAS BIBLIOGRÁFICAS (PARTE 2 · PESSOA 2) -->
+      <section data-bg-mode="calm">
+        <article class="slide-shell">
+          <header>
+            <h2 data-blur-text>Referências Bibliográficas</h2>
+          </header>
+          <div data-stagger>
+            <ul class="ref-list">
+              <li>
+                <strong>MOORE, G. E.</strong> "Cramming More Components onto Integrated Circuits". <em>Electronics</em>, v. 38, n. 8, 1965.
+                <span class="ref-url">cs.cmu.edu/~18742/papers/Moore1965.pdf</span>
+              </li>
+              <li>
+                <strong>OUR WORLD IN DATA.</strong> "Moore's law: The number of transistors per microprocessor" (Rupp, 2022).
+                <span class="ref-url">ourworldindata.org/grapher/transistors-per-microprocessor</span>
+              </li>
+              <li>
+                <strong>ROSER, M.; RITCHIE, H.; MATHIEU, E.</strong> "What is Moore's Law?". <em>Our World in Data</em>, 2023.
+                <span class="ref-url">ourworldindata.org/moores-law</span>
+              </li>
+              <li>
+                <strong>COMPUTER HISTORY MUSEUM.</strong> "1965: 'Moore's Law' Predicts the Future of Integrated Circuits".
+                <span class="ref-url">computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/</span>
+              </li>
+              <li>
+                <strong>APPLE NEWSROOM.</strong> "Apple unleashes M1". 2020.
+                <span class="ref-url">apple.com/newsroom/2020/11/apple-unleashes-m1/</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <aside class="notes">
+          [Parte 2 — Pessoa 2] Encerramento agradecendo a atenção da turma e apresentando as cinco fontes primárias utilizadas na coleta de dados e na fundamentação histórica e matemática.
+        </aside>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="proc-drawer" class="proc-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="proc-drawer-title" aria-hidden="true" data-interactive>
+    <div class="proc-drawer-card">
+      <button type="button" class="proc-drawer-close" aria-label="Fechar detalhes">&times;</button>
+      <figure class="proc-drawer-media">
+        <img id="proc-drawer-img" class="proc-drawer-img" src="assets/processors/4004.jpg" alt="" />
+        <figcaption id="proc-drawer-credit" class="proc-drawer-credit"></figcaption>
+      </figure>
+      <div class="proc-drawer-meta">
+        <span id="proc-drawer-eyebrow" class="proc-drawer-eyebrow"></span>
+        <h3 id="proc-drawer-title" class="proc-drawer-title"></h3>
+        <div id="proc-drawer-specs" class="proc-drawer-specs"></div>
+        <p id="proc-drawer-cap" class="proc-drawer-cap"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/zoom/zoom.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    (() => {
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      function prepareBlurText() {
+        document.querySelectorAll("[data-blur-text]").forEach((el) => {
+          if (el.dataset.rbPrepared === "1") return;
+          let wordIndex = 0;
+
+          function wrapNode(node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+              const parts = node.textContent.split(/(\s+)/);
+              const frag = document.createDocumentFragment();
+              parts.forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) {
+                  frag.appendChild(document.createTextNode(part));
+                } else {
+                  const span = document.createElement("span");
+                  span.className = "rb-word";
+                  span.style.setProperty("--word-index", String(wordIndex++));
+                  span.textContent = part;
+                  frag.appendChild(span);
+                }
+              });
+              return frag;
+            }
+            if (node.nodeType === Node.ELEMENT_NODE) {
+              const clone = node.cloneNode(false);
+              node.childNodes.forEach((child) => clone.appendChild(wrapNode(child)));
+              return clone;
+            }
+            return node.cloneNode(true);
+          }
+
+          const frag = document.createDocumentFragment();
+          Array.from(el.childNodes).forEach((child) => frag.appendChild(wrapNode(child)));
+          el.textContent = "";
+          el.appendChild(frag);
+          el.dataset.rbPrepared = "1";
+        });
+      }
+
+      function prepareStagger() {
+        document.querySelectorAll("[data-stagger]").forEach((container) => {
+          let idx = 0;
+          Array.from(container.children).forEach((child) => {
+            if (!child.hasAttribute("data-blur-text")) {
+              child.style.setProperty("--stagger-index", String(idx++));
+            }
+          });
+        });
+      }
+
+      function runCountUp(slide) {
+        if (!slide) return;
+        slide.querySelectorAll("[data-count-to]").forEach((el) => {
+          const target = Number(el.dataset.countTo || 0);
+          const decimals = Number(el.dataset.countDecimals || 0);
+          const prefix = el.dataset.countPrefix || "";
+          const suffix = el.dataset.countSuffix || "";
+          const fmt = (val) => val.toFixed(decimals).replace(".", ",");
+
+          if (reducedMotionQuery.matches) {
+            el.textContent = `${prefix}${fmt(target)}${suffix}`;
+            return;
+          }
+
+          if (el._rbCountFrame) cancelAnimationFrame(el._rbCountFrame);
+          const duration = 900;
+          const start = performance.now();
+
+          function tick(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = target * eased;
+            el.textContent = `${prefix}${fmt(value)}${suffix}`;
+            if (progress < 1) {
+              el._rbCountFrame = requestAnimationFrame(tick);
+            } else {
+              el.textContent = `${prefix}${fmt(target)}${suffix}`;
+            }
+          }
+
+          el._rbCountFrame = requestAnimationFrame(tick);
+        });
+      }
+
+      function activateSlideChoreography(currentSlide, previousSlide) {
+        if (previousSlide) {
+          previousSlide.querySelectorAll("[data-blur-text], [data-stagger]").forEach((el) => {
+            el.classList.remove("is-revealed");
+          });
+        }
+        if (!currentSlide) return;
+
+        requestAnimationFrame(() => {
+          currentSlide.querySelectorAll("[data-blur-text], [data-stagger]").forEach((el) => {
+            el.classList.add("is-revealed");
+          });
+          runCountUp(currentSlide);
+        });
+      }
+
+      function initSpotlightCards() {
+        document.addEventListener("pointermove", (event) => {
+          if (!(event.target instanceof Element)) return;
+          const card = event.target.closest(".spotlight-card");
+          if (!card) return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+        }, { passive: true });
+      }
+
+      function initParticles() {
+        const canvas = document.getElementById("bg-particles");
+        if (!canvas) return null;
+        const ctx = canvas.getContext("2d");
+        let width = 0;
+        let height = 0;
+        let rafId = null;
+        let mode = "constellation";
+        let impulseX = 0;
+        let phase = 0;
+        const pointer = { x: -9999, y: -9999, active: false };
+        let colors = { base: "15, 41, 74", accent: "14, 116, 144" };
+
+        const particles = Array.from({ length: 48 }, (_, i) => ({
+          x: Math.random(),
+          y: Math.random(),
+          vx: (Math.random() - 0.5) * 0.00042,
+          vy: (Math.random() - 0.5) * 0.00042,
+          r: 1.8 + (i % 5) * 0.35,
+          alpha: 0.35 + (i % 4) * 0.06,
+          accent: i % 3 === 0
+        }));
+
+        function refreshPalette() {
+          const styles = getComputedStyle(document.documentElement);
+          colors = {
+            base: styles.getPropertyValue("--particle-rgb").trim() || "15, 41, 74",
+            accent: styles.getPropertyValue("--particle-accent-rgb").trim() || "14, 116, 144"
+          };
+        }
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          width = canvas.clientWidth || window.innerWidth;
+          height = canvas.clientHeight || window.innerHeight;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawAmbientGlow() {
+          if (!reducedMotionQuery.matches) phase += 0.008;
+          const cx1 = width * (0.22 + Math.sin(phase) * 0.08);
+          const cy1 = height * (0.28 + Math.cos(phase * 0.8) * 0.08);
+          const g1 = ctx.createRadialGradient(cx1, cy1, 0, cx1, cy1, Math.max(width, height) * 0.45);
+          g1.addColorStop(0, `rgba(${colors.accent}, 0.085)`);
+          g1.addColorStop(1, "rgba(233, 239, 246, 0)");
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, width, height);
+
+          const cx2 = width * (0.78 + Math.cos(phase * 0.7) * 0.07);
+          const cy2 = height * (0.72 + Math.sin(phase * 0.9) * 0.07);
+          const g2 = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, Math.max(width, height) * 0.42);
+          g2.addColorStop(0, `rgba(${colors.base}, 0.055)`);
+          g2.addColorStop(1, "rgba(233, 239, 246, 0)");
+          ctx.fillStyle = g2;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        function drawFrame() {
+          if (!width || !height) return;
+          ctx.clearRect(0, 0, width, height);
+          drawAmbientGlow();
+
+          const linkDistance = mode === "calm" ? 135 : 175;
+          const speedScale = mode === "calm" ? 0.65 : mode === "flow" ? 1.35 : 1.0;
+          impulseX *= 0.95;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (!reducedMotionQuery.matches) {
+              const flowBias = mode === "flow" ? 0.00028 : 0;
+              p.x += (p.vx * speedScale) + flowBias + impulseX;
+              p.y += p.vy * speedScale;
+              if (p.x < -0.02) p.x = 1.02;
+              if (p.x > 1.02) p.x = -0.02;
+              if (p.y < -0.02) p.y = 1.02;
+              if (p.y > 1.02) p.y = -0.02;
+            }
+
+            let px = p.x * width;
+            let py = p.y * height;
+
+            if (pointer.active) {
+              const dx = px - pointer.x;
+              const dy = py - pointer.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist > 0 && dist < 160) {
+                const force = (160 - dist) / 160;
+                px += (dx / dist) * force * 14;
+                py += (dy / dist) * force * 14;
+              }
+            }
+
+            ctx.beginPath();
+            ctx.arc(px, py, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.accent
+              ? `rgba(${colors.accent}, ${Math.min(0.55, p.alpha + 0.06).toFixed(2)})`
+              : `rgba(${colors.base}, ${p.alpha.toFixed(2)})`;
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const q = particles[j];
+              const qx = q.x * width;
+              const qy = q.y * height;
+              const dist = Math.hypot(px - qx, py - qy);
+              if (dist < linkDistance) {
+                const maxLineAlpha = mode === "calm" ? 0.14 : 0.22;
+                const alpha = (1 - dist / linkDistance) * maxLineAlpha;
+                ctx.beginPath();
+                ctx.moveTo(px, py);
+                ctx.lineTo(qx, qy);
+                ctx.strokeStyle = p.accent || q.accent
+                  ? `rgba(${colors.accent}, ${alpha.toFixed(3)})`
+                  : `rgba(${colors.base}, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = 1.1;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        function loop() {
+          if (document.visibilityState === "hidden" || reducedMotionQuery.matches) {
+            rafId = null;
+            return;
+          }
+          drawFrame();
+          rafId = requestAnimationFrame(loop);
+        }
+
+        function start() {
+          refreshPalette();
+          if (reducedMotionQuery.matches) {
+            drawFrame();
+            return;
+          }
+          if (!rafId && document.visibilityState === "visible") {
+            rafId = requestAnimationFrame(loop);
+          }
+        }
+
+        const ro = new ResizeObserver(() => {
+          resizeCanvas();
+          if (reducedMotionQuery.matches) drawFrame();
+        });
+        ro.observe(canvas);
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "hidden" && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          } else {
+            start();
+          }
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+        }, { passive: true });
+
+        window.addEventListener("pointerleave", () => {
+          pointer.active = false;
+        });
+
+        resizeCanvas();
+        start();
+
+        return {
+          onSlideChanged(slide, deltaX) {
+            mode = slide?.dataset.bgMode || "constellation";
+            impulseX = Math.max(-0.006, Math.min(0.006, -deltaX * 0.0032));
+            refreshPalette();
+            if (reducedMotionQuery.matches) drawFrame();
+          }
+        };
+      }
+
+      function initProcessorDrawer() {
+        const drawer = document.getElementById("proc-drawer");
+        if (!drawer) return null;
+
+        const imgEl = document.getElementById("proc-drawer-img");
+        const creditEl = document.getElementById("proc-drawer-credit");
+        const eyebrowEl = document.getElementById("proc-drawer-eyebrow");
+        const titleEl = document.getElementById("proc-drawer-title");
+        const specsEl = document.getElementById("proc-drawer-specs");
+        const capEl = document.getElementById("proc-drawer-cap");
+        const closeBtn = drawer.querySelector(".proc-drawer-close");
+        const rows = Array.from(document.querySelectorAll(".proc-row[data-proc]"));
+
+        const procData = {
+          "4004": {
+            name: "Intel 4004",
+            year: "1971",
+            transistors: "2.300 transistores",
+            img: "assets/processors/4004.jpg",
+            credit: "Fonte: Thomas Nguyen / Wikimedia Commons (CC BY-SA 4.0)",
+            specs: "4-bit · 740 kHz · Litografia 10 µm",
+            cap: "Primeiro microprocessador comercial (~92 mil ops/s), projetado para calculadoras científicas e controle embarcado."
+          },
+          "286": {
+            name: "Intel 286",
+            year: "1982",
+            transistors: "134 mil transistores",
+            img: "assets/processors/286.jpg",
+            credit: "Fonte: Konstantin Lanzet / Wikimedia Commons (CC BY-SA 3.0)",
+            specs: "16-bit · 6–25 MHz · Litografia 1,5 µm",
+            cap: "Introduziu modo protegido e memória virtual (até 16 MB), viabilizando multitarefa básica em PCs como o IBM PC/AT."
+          },
+          "pentium": {
+            name: "Intel Pentium",
+            year: "1993",
+            transistors: "3,1 milhões de transistores",
+            img: "assets/processors/pentium.jpg",
+            credit: "Fonte: Konstantin Lanzet / Wikimedia Commons (CC BY-SA 3.0)",
+            specs: "32-bit · 60–300 MHz · Litografia 800 nm",
+            cap: "Arquitetura superescalar com FPU integrada; impulsionou interfaces gráficas, áudio digital e gráficos 3D iniciais."
+          },
+          "pentium4": {
+            name: "Intel Pentium 4",
+            year: "2004",
+            transistors: "125 milhões de transistores",
+            img: "assets/processors/pentium4.jpg",
+            credit: "Fonte: Raimond Spekking / Wikimedia Commons (CC BY-SA 4.0)",
+            specs: "32/64-bit · ~2,8–3,8 GHz · Litografia 90 nm",
+            cap: "Altas frequências de clock com instruções SSE2/SSE3; acelerou vídeo digital, multimídia e navegação web moderna."
+          },
+          "haswell-e": {
+            name: "Intel Core i7 Haswell-E",
+            year: "2014",
+            transistors: "2,6 bilhões de transistores",
+            img: "assets/processors/haswell-e.jpg",
+            credit: "Fonte: Dsimic / Wikimedia Commons (CC BY-SA 3.0)",
+            specs: "64-bit · 6–8 núcleos (12–16 threads) · 22 nm · DDR4",
+            cap: "Paralelismo multicore avançado e extensões AVX2; voltado a simulações científicas, renderização e edição 4K."
+          },
+          "m1": {
+            name: "Apple M1",
+            year: "2020",
+            transistors: "16 bilhões de transistores",
+            img: "assets/processors/m1.jpg",
+            credit: "Fonte: Henriok / Wikimedia Commons (CC0)",
+            specs: "ARM64 SoC · 5 nm · CPU 8-core + GPU 8-core + Neural Engine 16-core",
+            cap: "Memória unificada de alta largura de banda e 11 trilhões de ops/s de IA com altíssima eficiência energética."
+          }
+        };
+
+        function closeDrawer() {
+          if (!drawer.classList.contains("is-open")) return;
+          drawer.classList.remove("is-open");
+          drawer.setAttribute("aria-hidden", "true");
+          rows.forEach((r) => {
+            const btn = r.querySelector(".proc-expand-btn");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+        }
+
+        function openDrawer(key) {
+          const item = procData[key];
+          if (!item) return;
+          imgEl.src = item.img;
+          imgEl.alt = `${item.name} (${item.year})`;
+          if (creditEl) creditEl.textContent = item.credit;
+          eyebrowEl.textContent = `${item.year} · ${item.transistors}`;
+          titleEl.textContent = item.name;
+          specsEl.textContent = item.specs;
+          capEl.textContent = item.cap;
+
+          rows.forEach((r) => {
+            const btn = r.querySelector(".proc-expand-btn");
+            if (btn) btn.setAttribute("aria-expanded", r.dataset.proc === key ? "true" : "false");
+          });
+
+          drawer.classList.add("is-open");
+          drawer.setAttribute("aria-hidden", "false");
+          closeBtn?.focus({ preventScroll: true });
+        }
+
+        document.addEventListener("click", (event) => {
+          if (!(event.target instanceof Element)) return;
+
+          const closeHit = event.target.closest(".proc-drawer-close");
+          if (closeHit) {
+            event.preventDefault();
+            event.stopPropagation();
+            closeDrawer();
+            return;
+          }
+
+          if (event.target === drawer) {
+            event.preventDefault();
+            event.stopPropagation();
+            closeDrawer();
+            return;
+          }
+
+          const trigger = event.target.closest(".proc-expand-btn, .proc-row[data-proc]");
+          if (trigger) {
+            const row = trigger.closest(".proc-row[data-proc]");
+            if (row && row.dataset.proc) {
+              event.preventDefault();
+              event.stopPropagation();
+              openDrawer(row.dataset.proc);
+            }
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            closeDrawer();
+            return;
+          }
+          if ((event.key === "Enter" || event.key === " ") && event.target instanceof Element) {
+            const trigger = event.target.closest(".proc-expand-btn, .proc-row[data-proc]");
+            if (trigger) {
+              const row = trigger.closest(".proc-row[data-proc]");
+              if (row && row.dataset.proc) {
+                event.preventDefault();
+                event.stopPropagation();
+                openDrawer(row.dataset.proc);
+              }
+            }
+          }
+        }, true);
+
+        return { closeDrawer };
+      }
+
+      prepareBlurText();
+      prepareStagger();
+      initSpotlightCards();
+      const procDrawer = initProcessorDrawer();
+      const bgController = initParticles();
+
+      Reveal.initialize({
+        width: 1600,
+        height: 900,
+        margin: 0.04,
+        center: false,
+        hash: true,
+        keyboard: true,
+        controlsLayout: "edges",
+        slideNumber: "c/t",
+        progress: true,
+        autoSlide: 0,
+        transition: "slide",
+        transitionSpeed: "default",
+        viewDistance: 2,
+        backgroundTransition: "none",
+        plugins: [RevealNotes, RevealZoom]
+      });
+
+      let lastIndexH = 0;
+
+      Reveal.on("ready", (event) => {
+        lastIndexH = event.indexh || 0;
+        activateSlideChoreography(event.currentSlide, null);
+        bgController?.onSlideChanged(event.currentSlide, 0);
+      });
+
+      Reveal.on("slidechanged", (event) => {
+        procDrawer?.closeDrawer();
+        const currentIndex = event.indexh || 0;
+        const deltaX = currentIndex - lastIndexH;
+        lastIndexH = currentIndex;
+        activateSlideChoreography(event.currentSlide, event.previousSlide);
+        bgController?.onSlideChanged(event.currentSlide, deltaX);
+      });
+    })();
+  </script>
+</body>
+</html>

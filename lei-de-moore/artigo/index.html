@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artigo SBC (com Capa IF) — Evolução do Poder Computacional</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <style>
+    /* Padrão SBC: A4, coluna única, margens sup 3,5cm, inf 2,5cm, lat 3,0cm, sem numeração */
+    @page {
+      size: A4 portrait;
+      margin: 22mm 24mm 18mm 24mm;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e2e8f0;
+      color: #000000;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 11.2pt;
+      line-height: 1.32;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f294a;
+      color: #ffffff;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .toolbar button {
+      background: #0891b2;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .toolbar button:hover { background: #0e7490; }
+
+    .paper {
+      width: 210mm;
+      margin: 18px auto 32px auto;
+      background: #ffffff;
+      padding: 20mm 24mm 18mm 24mm;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Capa Institucional IF */
+    .if-cover {
+      min-height: 245mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 8mm 0;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .if-cover p {
+      text-indent: 0;
+      text-align: center;
+    }
+
+    .if-logo-img {
+      width: 6.5cm;
+      height: auto;
+      display: block;
+      margin: 0 auto 6pt auto;
+    }
+
+    .if-inst {
+      font-size: 12pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin: 0 0 4pt 0;
+    }
+
+    .if-sub {
+      font-size: 11.5pt;
+      margin: 0 0 3pt 0;
+    }
+
+    .if-title {
+      font-size: 17pt;
+      font-weight: 700;
+      line-height: 1.25;
+      max-width: 150mm;
+      margin: 0;
+    }
+
+    .if-authors {
+      font-size: 12pt;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .if-bottom {
+      font-size: 11.5pt;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Primeira página do artigo SBC */
+    .sbc-header {
+      text-align: center;
+      margin-bottom: 10pt;
+    }
+
+    .sbc-title {
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 8pt 0;
+    }
+
+    .sbc-authors {
+      font-size: 11.5pt;
+      font-weight: 700;
+      margin: 0 0 6pt 0;
+    }
+
+    .sbc-address {
+      font-size: 11pt;
+      margin: 0 0 4pt 0;
+    }
+
+    .sbc-email {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 9.5pt;
+      margin: 4pt 0 8pt 0;
+    }
+
+    .sbc-abstract {
+      margin: 6pt 8mm;
+      font-size: 10pt;
+      text-align: justify;
+      line-height: 1.28;
+    }
+
+    .sbc-abstract p {
+      margin: 0 0 5pt 0;
+      text-indent: 0 !important;
+    }
+
+    /* Seções SBC */
+    h2 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      margin: 10pt 0 4pt 0;
+      text-align: left;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      margin: 8pt 0 3pt 0;
+      text-align: left;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 5pt 0;
+      text-align: justify;
+      text-indent: 1.27cm;
+    }
+
+    h2 + p, h3 + p, .eq-block + p, table + p.caption + p, figure + p {
+      text-indent: 0;
+    }
+
+    .eq-block {
+      margin: 5pt 0;
+      padding: 4pt 10pt;
+      border-left: 2px solid #0f294a;
+      background: #f8fafc;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .eq-legend {
+      font-size: 9pt;
+      color: #1f2937;
+      margin-top: 2pt;
+      text-indent: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6pt 0 3pt 0;
+      font-size: 9.4pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    th {
+      border-top: 1.5px solid #000000;
+      border-bottom: 1px solid #000000;
+      padding: 3.5pt 6pt;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 3pt 6pt;
+      border-bottom: 0.5px solid #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 1.5px solid #000000;
+    }
+
+    th.num, td.num { text-align: right; }
+
+    .caption {
+      font-size: 9.2pt;
+      text-align: center;
+      text-indent: 0 !important;
+      margin: 2pt 0 6pt 0;
+    }
+
+    figure {
+      margin: 6pt 0;
+      padding: 4pt 6pt;
+      border: 1px solid #cbd5e1;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    figure svg {
+      width: 100%;
+      max-height: 58mm;
+      height: auto;
+      display: block;
+    }
+
+    .refs {
+      margin: 4pt 0 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 9.5pt;
+      line-height: 1.28;
+    }
+
+    .refs li {
+      margin-bottom: 4pt;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .katex { font-size: 0.98em; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { background: #ffffff; }
+      .toolbar { display: none !important; }
+      .paper {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Artigo Padrão SBC + Capa IF (Máx. 4 páginas A4) — Cálculo II</span>
+    <button type="button" onclick="window.print()">Imprimir / Salvar PDF (A4)</button>
+  </div>
+
+  <article class="paper">
+    <!-- CAPA INSTITUCIONAL IF (Página 1) -->
+    <section class="if-cover">
+      <div>
+        <img class="if-logo-img" src="logo-if.webp" alt="Logo Instituto Federal de Mato Grosso - Campus Várzea Grande" />
+        <p class="if-inst">Instituto Federal de Educação, Ciência e Tecnologia de Mato Grosso</p>
+        <p class="if-sub">Campus Várzea Grande</p>
+        <p class="if-sub">Disciplina: Cálculo II</p>
+      </div>
+
+      <h1 class="if-title">Modelagem Matemática Aplicada: A Evolução do Poder Computacional (Lei de Moore)</h1>
+
+      <p class="if-authors">Kelven Otávio<br />Kaic Siqueira</p>
+
+      <p class="if-bottom">Várzea Grande – MT<br />2026</p>
+    </section>
+
+    <!-- CORPO DO ARTIGO SBC (Páginas 2 a 4) -->
+    <header class="sbc-header">
+      <div class="sbc-title">Modelagem Matemática Aplicada: A Evolução do Poder Computacional (Lei de Moore)</div>
+      <div class="sbc-authors">Kelven Otávio<sup>1</sup>, Kaic Siqueira<sup>1</sup></div>
+      <div class="sbc-address">Instituto Federal de Mato Grosso (IFMT) – Campus Várzea Grande<br />Várzea Grande – MT – Brasil</div>
+      <div class="sbc-email">{kelven.o,reis.k}@estudante.ifmt.edu.br</div>
+    </header>
+
+    <div class="sbc-abstract">
+      <p><strong>Abstract.</strong> This paper investigates the historical evolution of transistor density in commercial microprocessors from 1971 to 2020 through mathematical modeling. Based on six representative processors, two ordinary least-squares models are fitted: linear regression and exponential regression via logarithmic linearization. Results show that the exponential model ($R^2 = 0.9989$ in log-space; $37.55\%$ annual growth and $2.17$-year doubling time) accurately describes Moore's Law, whereas the linear model ($R^2 = 0.4542$) fails at $t=0$ and 2030 projections. Physical and quantum limits are discussed via the Verhulst logistic model.</p>
+      <p><strong>Resumo.</strong> Este trabalho investiga a evolução histórica da densidade de transistores em microprocessadores entre 1971 e 2020 por meio da modelagem matemática. A partir de seis processadores representativos, ajustam-se dois modelos por mínimos quadrados ordinários: regressão linear e exponencial via linearização logarítmica. O modelo exponencial ($R^2 = 0{,}9989$; crescimento anual de $37{,}55\%$ e duplicação em $2{,}17$ anos) descreve com precisão a Lei de Moore, enquanto o linear ($R^2 = 0{,}4542$) falha na origem e em 2030. Discute-se ainda a transição para o modelo logístico de Verhulst.</p>
+      <p><strong>Palavras-chave:</strong> Lei de Moore, Modelagem Matemática, Regressão Linear, Regressão Exponencial, Modelo Logístico.</p>
+    </div>
+
+    <h2>1. Introdução</h2>
+    <p>A modelagem matemática consiste em traduzir fenômenos do mundo real em funções capazes de explicar comportamentos observados e produzir estimativas. Na computação, um dos marcos empíricos mais influentes foi descrito em 1965 por Gordon Moore, ao observar que o número de transistores em circuitos integrados dobrava aproximadamente a cada dois anos [Moore 1965, Roser et al. 2023].</p>
+    <p>Embora denominada <em>Lei de Moore</em>, trata-se de uma tendência histórica e industrial, não de uma lei física fundamental. O problema central deste estudo é determinar qual função matemática — afim ou exponencial — representa com maior precisão esse avanço de quase cinco décadas e quais são seus limites físicos.</p>
+
+    <h2>2. O Processador e a Organização dos Dados</h2>
+    <p>Um processador (CPU) executa instruções por meio de bilhões de transistores operando como chaves binárias (<code>0</code> e <code>1</code>) no ciclo contínuo de busca, decodificação e execução. Selecionaram-se seis microprocessadores históricos entre 1971 e 2020 [Rupp 2022, Apple Newsroom 2020], adotando-se $t = \text{ano} - 1971$ (Tabela 1).</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Processador</th>
+          <th class="num">Ano</th>
+          <th class="num">t = ano − 1971</th>
+          <th class="num">Transistores (y)</th>
+          <th class="num">ln(y)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Intel 4004</td><td class="num">1971</td><td class="num">0</td><td class="num">2.300</td><td class="num">7,7407</td></tr>
+        <tr><td>Intel 286</td><td class="num">1982</td><td class="num">11</td><td class="num">134.000</td><td class="num">11,8056</td></tr>
+        <tr><td>Intel Pentium</td><td class="num">1993</td><td class="num">22</td><td class="num">3.100.000</td><td class="num">14,9469</td></tr>
+        <tr><td>Intel Pentium 4</td><td class="num">2004</td><td class="num">33</td><td class="num">125.000.000</td><td class="num">18,6438</td></tr>
+        <tr><td>Core i7 Haswell-E</td><td class="num">2014</td><td class="num">43</td><td class="num">2.600.000.000</td><td class="num">21,6788</td></tr>
+        <tr><td>Apple M1</td><td class="num">2020</td><td class="num">49</td><td class="num">16.000.000.000</td><td class="num">23,4959</td></tr>
+      </tbody>
+    </table>
+    <p class="caption"><strong>Tabela 1.</strong> Série histórica de transistores por microprocessador (1971–2020).</p>
+
+    <h2>3. Metodologia e Formulação dos Modelos</h2>
+    <h3>3.1 Modelo Linear (Regressão Afim)</h3>
+    <p>Pelo método dos mínimos quadrados ordinários (MQO), ajusta-se a reta $f_L(t) = a\,t + b$, obtendo $a \approx 2{,}28 \times 10^8\text{ transistores/ano}$ e $b \approx -2{,}89 \times 10^9\text{ transistores}$, com $R^2 = 0{,}4542$. Como impõe acréscimo aditivo fixo anual, o modelo linear não acompanha saltos de milhares para bilhões e gera valor negativo inviável em $t = 0$.</p>
+
+    <h3>3.2 Modelo Exponencial (Linearização Logarítmica)</h3>
+    <p>Aplicando $\ln$ a $f_E(t) = A \cdot e^{k t}$, lineariza-se o problema para aplicar MQO aos pares $(t_i, \ln y_i)$:</p>
+    <div class="eq-block">
+      $$\ln y = \ln A + k\,t \implies f_E(t) = 2.950{,}83 \cdot e^{0{,}3188\,t}$$
+      <p class="eq-legend"><strong>Legenda:</strong> $f_E(t)$ = transistores estimados; $A \approx 2.950{,}83$ (estimativa em $t=0$); $k \approx 0{,}3188\text{ ano}^{-1}$; $e \approx 2{,}71828$; $t = \text{ano}-1971$.</p>
+    </div>
+    <p>A taxa anual equivalente é $e^k - 1 \approx 37{,}55\%$, resultando em duplicação a cada $\frac{\ln 2}{k} \approx 2{,}17$ anos, com $R^2 = 0{,}9989$ em $\ln y$ (e $0{,}9811$ em $y$).</p>
+
+    <h2>4. Análise Comparativa e Limites Físicos</h2>
+    <p>Em escala vertical $\log_{10}$ (Figura 1), o ajuste exponencial forma uma reta alinhada aos seis processadores até 2030 ($t = 59$), enquanto o modelo linear subestima severamente a tendência (Tabela 2).</p>
+
+    <figure>
+      <svg viewBox="0 0 1120 435" role="img" aria-label="Gráfico comparativo em escala logarítmica até 2030">
+        <g stroke="#cbd5e1" stroke-width="1">
+          <line x1="115" y1="375" x2="1060" y2="375" />
+          <line x1="115" y1="297.2" x2="1060" y2="297.2" />
+          <line x1="115" y1="219.4" x2="1060" y2="219.4" />
+          <line x1="115" y1="141.7" x2="1060" y2="141.7" />
+          <line x1="115" y1="63.9" x2="1060" y2="63.9" />
+          <line x1="115" y1="25" x2="1060" y2="25" />
+        </g>
+        <line x1="115" y1="25" x2="115" y2="375" stroke="#1e293b" stroke-width="1.5" />
+        <line x1="115" y1="375" x2="1060" y2="375" stroke="#1e293b" stroke-width="1.5" />
+        <rect x="880" y="25" width="180" height="350" fill="#0369a1" fill-opacity="0.06" />
+        <line x1="880" y1="25" x2="880" y2="375" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 5" />
+        <text x="970" y="356" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#0369a1" font-weight="700">PROJEÇÃO 2020–2030</text>
+        <g font-family="Consolas, monospace" font-size="14" fill="#334155" text-anchor="end">
+          <text x="104" y="379">10³ (1 mil)</text>
+          <text x="104" y="301">10⁵ (100 mil)</text>
+          <text x="104" y="223">10⁷ (10 mi)</text>
+          <text x="104" y="146">10⁹ (1 bi)</text>
+          <text x="104" y="68">10¹¹ (100 bi)</text>
+          <text x="104" y="30">10¹² (1 tri)</text>
+        </g>
+        <g font-family="Consolas, monospace" font-size="14" fill="#334155" text-anchor="middle">
+          <text x="145" y="398">t=0 (1971)</text>
+          <text x="295" y="398">t=10</text>
+          <text x="445" y="398">t=20</text>
+          <text x="595" y="398">t=30</text>
+          <text x="745" y="398">t=40</text>
+          <text x="880" y="398">t=49 (2020)</text>
+          <text x="1030" y="398" fill="#0369a1" font-weight="700">t=59 (2030)</text>
+        </g>
+        <polyline fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5"
+          points="335,245 340,185 355,162 370,152 400,142 445,133 520,124 595,118 670,114 745,111 820,108 880,106 955,104 1030,102" />
+        <line x1="145" y1="357" x2="1030" y2="39" stroke="#0369a1" stroke-width="3.2" />
+        <g fill="#0f294a" stroke="#ffffff" stroke-width="2">
+          <circle cx="145" cy="361" r="5.5" />
+          <circle cx="310" cy="292" r="5.5" />
+          <circle cx="475" cy="239" r="5.5" />
+          <circle cx="640" cy="177" r="5.5" />
+          <circle cx="790" cy="126" r="5.5" />
+          <circle cx="880" cy="95" r="5.5" />
+        </g>
+        <circle cx="1030" cy="39" r="6" fill="#0369a1" stroke="#ffffff" stroke-width="2" />
+        <circle cx="1030" cy="102" r="5.5" fill="#475569" stroke="#ffffff" stroke-width="2" />
+        <g font-family="system-ui, sans-serif" font-size="14" fill="#0f172a" font-weight="600">
+          <text x="157" y="366">4004</text>
+          <text x="298" y="283" text-anchor="end">286</text>
+          <text x="487" y="246">Pentium</text>
+          <text x="652" y="184">Pentium 4</text>
+          <text x="800" y="146">Haswell-E</text>
+          <text x="868" y="83" text-anchor="end">Apple M1 (16 bi)</text>
+          <text x="1018" y="37" text-anchor="end" fill="#0369a1" font-weight="700">435,5 bi (Exp. 2030)</text>
+          <text x="1018" y="126" text-anchor="end" fill="#334155">10,6 bi (Lin. 2030)</text>
+        </g>
+        <g transform="translate(136, 40)">
+          <rect x="0" y="0" width="320" height="84" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="#94a3b8" />
+          <circle cx="18" cy="22" r="5" fill="#0f294a" />
+          <text x="32" y="27" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">Dados reais (1971–2020)</text>
+          <line x1="10" y1="45" x2="26" y2="45" stroke="#0369a1" stroke-width="3" />
+          <text x="32" y="50" font-family="system-ui, sans-serif" font-size="14" fill="#0369a1" font-weight="700">Exponencial f_E(t) = A·e^(kt)</text>
+          <line x1="10" y1="68" x2="26" y2="68" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 4" />
+          <text x="32" y="73" font-family="system-ui, sans-serif" font-size="14" fill="#334155">Linear f_L(t) = at + b</text>
+        </g>
+      </svg>
+    </figure>
+    <p class="caption"><strong>Figura 1.</strong> Comparação em escala $\log_{10}$ entre os dados empíricos, o ajuste linear e o exponencial até 2030.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Critério de Avaliação</th>
+          <th class="num">Modelo Linear $f_L(t)$</th>
+          <th class="num">Modelo Exponencial $f_E(t)$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Coeficiente de Determinação ($R^2$)</td><td class="num">0,4542</td><td class="num">0,9989 (ln y) · 0,9811 (y)</td></tr>
+        <tr><td>Estimativa inicial em 1971 ($t = 0$)</td><td class="num">−2,89 bilhões</td><td class="num">2.951 transistores</td></tr>
+        <tr><td>Projeção para 2030 ($t = 59$)</td><td class="num">10,57 bilhões</td><td class="num">435,5 bilhões</td></tr>
+      </tbody>
+    </table>
+    <p class="caption"><strong>Tabela 2.</strong> Síntese comparativa entre o modelo linear e o modelo exponencial.</p>
+
+    <p>Com transistores na escala de poucos nanômetros, efeitos quânticos (tunelamento), limites atômicos do silício e dissipação térmica impõem saturação futura, aproximando a trajetória do modelo logístico de Verhulst: $P(t) = \frac{K}{1 + C\,e^{-rt}}$, onde $K$ é a capacidade máxima de suporte físico.</p>
+
+    <h2>5. Considerações Finais</h2>
+    <p>A regressão exponencial linearizada descreve com elevada precisão a tendência histórica da Lei de Moore ($R^2 = 0{,}9989$), enquanto a linear ($R^2 = 0{,}4542$) projeta para 2030 um valor ($10{,}57$ bilhões) inferior ao Apple M1 de 2020 ($16$ bilhões). No futuro, limites físicos do silício apontam para a saturação prevista pelo modelo logístico.</p>
+
+    <h2>Referências</h2>
+    <ul class="refs">
+      <li>[Apple Newsroom 2020] Apple Newsroom. <em>Apple unleashes M1</em>, 2020. https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/.</li>
+      <li>[CHM 1965] Computer History Museum. <em>1965: 'Moore's Law' Predicts the Future of Integrated Circuits</em>. https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/.</li>
+      <li>[Moore 1965] Moore, G. E. <em>Cramming More Components onto Integrated Circuits</em>. Electronics, v. 38, n. 8, p. 114–117, 1965. https://www.cs.cmu.edu/~18742/papers/Moore1965.pdf.</li>
+      <li>[Roser et al. 2023] Roser, M.; Ritchie, H.; Mathieu, E. <em>What is Moore's Law?</em> Our World in Data, 2023. https://ourworldindata.org/moores-law.</li>
+      <li>[Rupp 2022] Rupp, K. <em>Moore's law: The number of transistors per microprocessor</em>. Our World in Data, 2022. https://ourworldindata.org/grapher/transistors-per-microprocessor.</li>
+    </ul>
+  </article>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
+    }
+  </script>
+</body>
+</html>

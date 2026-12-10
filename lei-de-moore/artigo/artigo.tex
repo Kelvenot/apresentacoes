@@ -1,0 +1,178 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+
+\sloppy
+
+% ==============================================================================
+% DADOS DO ARTIGO E DA CAPA (Preenchidos com os dados do projeto)
+% ==============================================================================
+\newcommand{\ifInstituicao}{INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE MATO GROSSO}
+\newcommand{\ifCampus}{Campus Várzea Grande}
+\newcommand{\ifCurso}{Cálculo II}
+\newcommand{\ifLocal}{Várzea Grande -- MT}
+\newcommand{\ifAno}{2026}
+
+\title{Modelagem Matemática Aplicada: A Evolução do Poder Computacional (Lei de Moore)}
+
+\author{Kelven Otávio\inst{1}, Kaic Siqueira\inst{1}}
+
+\address{Instituto Federal de Mato Grosso (IFMT) -- \ifCampus\\
+  \ifLocal -- Brasil
+  \email{\{kelven.o,reis.k\}@estudante.ifmt.edu.br}
+}
+
+\begin{document}
+
+% ==============================================================================
+% CAPA INSTITUCIONAL COM LOGO DO IF
+% ==============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+
+    % Logo do Instituto Federal (suporta logo-if.png ou logo-if.pdf; exibe placeholder se ausente)
+    \IfFileExists{logo-if.png}{%
+        \includegraphics[width=5.5cm]{logo-if.png}\par
+    }{%
+        \IfFileExists{logo-if.pdf}{%
+            \includegraphics[width=5.5cm]{logo-if.pdf}\par
+        }{%
+            \framebox[5.5cm][c]{\rule{0pt}{5.5cm}\textbf{LOGO IF}}\par
+        }%
+    }
+
+    \vspace{0.8cm}
+    {\large\bfseries \ifInstituicao\par}
+    \vspace{0.2cm}
+    {\normalsize \ifCampus\par}
+    \vspace{0.2cm}
+    {\normalsize \ifCurso\par}
+
+    \vfill
+
+    {\LARGE\bfseries Modelagem Matemática Aplicada: A Evolução do Poder Computacional (Lei de Moore)\par}
+
+    \vspace{1.5cm}
+
+    {\large\bfseries Kelven Otávio\\Kaic Siqueira\par}
+
+    \vfill
+
+    {\normalsize \ifLocal\\\ifAno\par}
+\end{titlepage}
+
+% Garante página limpa sem numeração no padrão SBC
+\pagestyle{empty}
+\setcounter{page}{1}
+
+% ==============================================================================
+% PRIMEIRA PÁGINA DO ARTIGO (PADRÃO SBC)
+% ==============================================================================
+\maketitle
+
+\begin{abstract}
+This paper investigates the historical evolution of transistor density in commercial microprocessors from 1971 to 2020 through mathematical modeling. Based on six representative processors, two ordinary least-squares models are fitted: linear (affine) regression and exponential regression via logarithmic linearization. Results show that the exponential model ($R^2 = 0.9989$ in log-space; $37.55\%$ annual growth and $2.17$-year doubling time) accurately describes Moore's Law, whereas the linear model ($R^2 = 0.4542$) fails at $t=0$ and 2030 projections. Finally, physical and quantum silicon limits are discussed in light of the Verhulst logistic model.
+\end{abstract}
+
+\begin{resumo}
+Este trabalho investiga a evolução histórica da densidade de transistores em microprocessadores comerciais entre 1971 e 2020 por meio da modelagem matemática. A partir de seis processadores representativos, ajustam-se dois modelos por mínimos quadrados ordinários: regressão linear (afim) e regressão exponencial via linearização logarítmica. Os resultados mostram que o modelo exponencial ($R^2 = 0{,}9989$ em escala logarítmica; crescimento anual de $37{,}55\%$ e duplicação em $2{,}17$ anos) descreve com precisão a Lei de Moore, enquanto o modelo linear ($R^2 = 0{,}4542$) falha na origem e nas projeções para 2030. Discute-se, por fim, a transição para o modelo logístico de Verhulst diante de limites físicos do silício.
+
+\textbf{Palavras-chave:} Lei de Moore, Modelagem Matemática, Regressão Linear, Regressão Exponencial, Modelo Logístico.
+\end{resumo}
+
+% ==============================================================================
+% CORPO DO ARTIGO
+% ==============================================================================
+\section{Introdução}
+
+A modelagem matemática consiste em traduzir fenômenos do mundo real em funções e equações capazes de explicar comportamentos observados e produzir estimativas quantitativas. Na computação, um dos marcos empíricos mais influentes foi descrito em 1965 por Gordon Moore, cofundador da Intel, ao observar que o número de transistores em circuitos integrados dobrava aproximadamente a cada dois anos \cite{moore1965,roser2023}.
+
+Embora denominada \emph{Lei de Moore}, trata-se de uma tendência histórica e industrial, e não de uma lei física fundamental. O problema central deste estudo é determinar qual função matemática --- afim (crescimento aditivo constante) ou exponencial (crescimento multiplicativo proporcional) --- representa com maior precisão esse avanço de quase cinco décadas e quais são seus limites físicos.
+
+\section{O Processador e a Organização dos Dados}
+
+Um processador (CPU) executa instruções por meio de bilhões de transistores operando como chaves microscópicas binárias (\texttt{0} e \texttt{1}), coordenados pelo ciclo contínuo de busca, decodificação e execução. Quanto maior a densidade de transistores em um chip, maior a capacidade de processamento lógico e paralelismo.
+
+Para construir os modelos, selecionaram-se seis microprocessadores históricos entre 1971 e 2020 a partir do \emph{Our World in Data} \cite{rupp2022} e da Apple \cite{apple2020}, adotando-se $t = \text{ano} - 1971$ (Tabela~\ref{tab:dados}).
+
+\begin{table}[ht]
+\centering
+\caption{Série histórica de transistores por microprocessador (1971--2020).}
+\label{tab:dados}
+\begin{tabular}{lrrrr}
+\toprule
+Processador & Ano & $t = \text{ano}-1971$ & Transistores ($y$) & $\ln(y)$ \\
+\midrule
+Intel 4004 & 1971 & 0 & 2.300 & 7,7407 \\
+Intel 286 & 1982 & 11 & 134.000 & 11,8056 \\
+Intel Pentium & 1993 & 22 & 3.100.000 & 14,9469 \\
+Intel Pentium 4 & 2004 & 33 & 125.000.000 & 18,6438 \\
+Core i7 Haswell-E & 2014 & 43 & 2.600.000.000 & 21,6788 \\
+Apple M1 & 2020 & 49 & 16.000.000.000 & 23,4959 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Metodologia e Formulação dos Modelos}
+
+\subsection{Modelo Linear (Regressão Afim)}
+
+Na primeira abordagem, ajustou-se uma função afim pelo método dos mínimos quadrados ordinários (MQO), minimizando a soma dos quadrados dos resíduos entre os valores observados $y_i$ e os previstos $f_L(t_i)$:
+\begin{equation}
+f_L(t) = a\,t + b, \quad a \approx 2{,}28 \times 10^8\text{ transistores/ano}, \quad b \approx -2{,}89 \times 10^9\text{ transistores}.
+\end{equation}
+
+O ajuste linear obteve $R^2 = 0{,}4542$, explicando menos da metade da variância. Como impõe acréscimo aditivo fixo anual, não acompanha saltos de milhares para bilhões e gera valor negativo inviável em $t = 0$.
+
+\subsection{Modelo Exponencial (Linearização Logarítmica)}
+
+Como o crescimento computacional é multiplicativo, propõe-se $f_E(t) = A \cdot e^{kt}$. Aplicando o logaritmo natural nos dois membros, lineariza-se o modelo para aplicar MQO aos pares $(t_i, \ln y_i)$:
+\begin{equation}
+\ln y = \ln A + k\,t \implies f_E(t) = 2.950{,}83 \cdot e^{0{,}3188\,t},
+\end{equation}
+onde $A = e^{7{,}9898} \approx 2.950{,}83$ representa a estimativa inicial em $t = 0$ e $k \approx 0{,}3188\text{ ano}^{-1}$ é a taxa instantânea de crescimento.
+
+A taxa percentual anual equivalente é $e^k - 1 \approx 37{,}55\%$ ao ano, correspondendo ao tempo de duplicação $\frac{\ln 2}{k} \approx 2{,}17$ anos, em consonância com \cite{moore1965} e \cite{chm1965}. Na escala logarítmica, o ajuste atingiu $R^2 = 0{,}9989$ (e $R^2 = 0{,}9811$ na escala original $y$).
+
+\section{Análise Comparativa e Limites Físicos}
+
+Em escala vertical $\log_{10}$, o modelo exponencial torna-se uma reta inclinada alinhada aos seis processadores reais até a projeção de 2030 ($t = 59$), enquanto a reta linear subestima drasticamente o avanço (Tabela~\ref{tab:comparacao}).
+
+\begin{table}[ht]
+\centering
+\caption{Comparação quantitativa entre os modelos linear e exponencial.}
+\label{tab:comparacao}
+\begin{tabular}{lrr}
+\toprule
+Critério de Avaliação & Modelo Linear $f_L(t)$ & Modelo Exponencial $f_E(t)$ \\
+\midrule
+Coeficiente de Determinação ($R^2$) & 0,4542 & 0,9989 ($\ln y$) $\cdot$ 0,9811 ($y$) \\
+Estimativa inicial em 1971 ($t=0$) & $-2{,}89$ bilhões & 2.951 transistores \\
+Projeção para 2030 ($t=59$) & 10,57 bilhões & 435,5 bilhões \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Contudo, com transistores na escala de poucos nanômetros, efeitos quânticos (tunelamento de elétrons), limites atômicos do silício e dissipação térmica impõem saturação futura, aproximando a curva do modelo logístico de Verhulst:
+\begin{equation}
+P(t) = \frac{K}{1 + C\,e^{-rt}},
+\end{equation}
+onde $K$ é a capacidade máxima de suporte físico, $C$ é a constante inicial e $r$ é a taxa intrínseca de crescimento.
+
+\section{Considerações Finais}
+
+A regressão exponencial linearizada descreve com elevada precisão a tendência histórica da Lei de Moore ($R^2 = 0{,}9989$), ao passo que a regressão linear ($R^2 = 0{,}4542$) projeta para 2030 um valor ($10{,}57$ bilhões) inferior ao Apple M1 de 2020 ($16$ bilhões). No horizonte futuro, os limites físicos do silício conduzem naturalmente à desaceleração prevista pelo modelo logístico de Verhulst.
+
+% ==============================================================================
+% REFERÊNCIAS
+% ==============================================================================
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}
