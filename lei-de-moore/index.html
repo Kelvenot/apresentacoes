@@ -1741,6 +1741,153 @@
         </aside>
       </section>
 
+      <!-- 6B. ETAPAS DE CÁLCULO DO MODELO EXPONENCIAL / LOGARITMO NATURAL (PARTE 2 · PESSOA 2) -->
+      <section data-bg-mode="flow" id="slide-exp-steps">
+        <article class="slide-shell slide-ols-steps">
+          <header>
+            <h2 data-blur-text>Passo a passo da linearização com logaritmo natural</h2>
+          </header>
+
+          <div class="ols-workspace" data-stagger data-interactive id="exp-stepper">
+            <div class="ols-toolbar" role="toolbar" aria-label="Navegação das etapas do cálculo exponencial">
+              <div class="ols-chips" role="tablist" aria-label="Etapas do modelo com logaritmo natural">
+                <button type="button" class="ols-chip is-active" role="tab" aria-selected="true" aria-controls="exp-panel-1" data-ols-step="1">Etapa 1 · ln(y)</button>
+                <button type="button" class="ols-chip" role="tab" aria-selected="false" aria-controls="exp-panel-2" data-ols-step="2">Etapa 2 · Taxa (k)</button>
+                <button type="button" class="ols-chip" role="tab" aria-selected="false" aria-controls="exp-panel-3" data-ols-step="3">Etapa 3 · Base (A)</button>
+                <button type="button" class="ols-chip" role="tab" aria-selected="false" aria-controls="exp-panel-4" data-ols-step="4">Etapa 4 · R² e 2030</button>
+                <button type="button" class="ols-chip ols-chip-all" role="tab" aria-selected="false" data-ols-step="all">Todas</button>
+              </div>
+              <div class="ols-nav-group">
+                <button type="button" class="ols-nav-btn" data-ols-prev disabled aria-label="Etapa anterior">&larr; Anterior</button>
+                <span class="ols-counter" data-ols-counter aria-live="polite">Etapa 1/4</span>
+                <button type="button" class="ols-nav-btn" data-ols-next aria-label="Próxima etapa">Próxima &rarr;</button>
+              </div>
+            </div>
+
+            <div class="ols-progress-track" aria-hidden="true">
+              <div class="ols-progress-fill" data-ols-progress></div>
+            </div>
+
+            <div class="ols-panels" data-ols-panels>
+              <!-- ETAPA 1 -->
+              <div class="ols-panel is-active" id="exp-panel-1" role="tabpanel" data-ols-panel="1">
+                <div class="ols-calc-col">
+                  <div class="ols-step-head">
+                    <span class="ols-step-badge">Etapa 1 de 4</span>
+                    <h3 class="ols-step-title">Transformação $z = \ln(y)$ e somatórios ($n = 6$)</h3>
+                  </div>
+                  <div class="ols-sum-grid">
+                    <div class="ols-sum-item">
+                      <span class="ols-sum-item-label">Tempo decorrido ($t$)</span>
+                      <span class="ols-sum-item-val">$\sum t = 158 \;\Rightarrow\; \bar{t} \approx 26{,}33\text{ anos}$</span>
+                    </div>
+                    <div class="ols-sum-item">
+                      <span class="ols-sum-item-label">Log natural ($\ln y$)</span>
+                      <span class="ols-sum-item-val">$\sum \ln y = 98{,}3116 \;\Rightarrow\; \overline{\ln y} \approx 16{,}3853$</span>
+                    </div>
+                    <div class="ols-sum-item">
+                      <span class="ols-sum-item-label">Soma dos quadrados de $t$</span>
+                      <span class="ols-sum-item-val">$\sum t^2 = 5.944$</span>
+                    </div>
+                    <div class="ols-sum-item">
+                      <span class="ols-sum-item-label">Produto cruzado ($t \cdot \ln y$)</span>
+                      <span class="ols-sum-item-val">$\sum (t \cdot \ln y) = 3.157{,}4241$</span>
+                    </div>
+                  </div>
+                  <div class="ols-result-pill">
+                    <span class="ols-result-tag">Escala linearizada</span>
+                    <span>Intel 4004: $\ln(2.300) = 7{,}74$ &rarr; Apple M1: $\ln(16\text{ bi}) = 23{,}50$</span>
+                  </div>
+                </div>
+                <aside class="ols-meaning-card">
+                  <p class="ols-meaning-eyebrow">Cálculo e significado</p>
+                  <p class="ols-meaning-text"><strong>Como calculamos:</strong> aplicamos $z_i = \ln(y_i)$ nos 6 chips, transformando a curva $y = A\,e^{kt}$ na reta $z = \ln A + k\,t$, e calculamos os somatórios de $t$, $\ln y$, $t^2$ e $t \cdot \ln y$.</p>
+                  <span class="ols-meaning-note"><strong>Significado:</strong> o logaritmo natural comprime quase 7 ordens de grandeza ($2.300 \to 16\text{ bi}$) no intervalo compacto $7{,}74 \to 23{,}50$, alinhando todos os chips.</span>
+                </aside>
+              </div>
+
+              <!-- ETAPA 2 -->
+              <div class="ols-panel" id="exp-panel-2" role="tabpanel" data-ols-panel="2">
+                <div class="ols-calc-col">
+                  <div class="ols-step-head">
+                    <span class="ols-step-badge">Etapa 2 de 4</span>
+                    <h3 class="ols-step-title">Taxa contínua ($k$), crescimento anual e duplicação</h3>
+                  </div>
+                  <div class="ols-math-box">
+                    $$k = \frac{n\sum (t \cdot \ln y) - (\sum t)(\sum \ln y)}{n\sum t^2 - (\sum t)^2}$$
+                    <div class="ols-detail-only">
+                      $$k = \frac{6(3.157{,}4241) - (158)(98{,}3116)}{6(5.944) - 158^2} = \frac{3.411{,}3075}{10.700} \approx 0{,}3188\text{ ano}^{-1}$$
+                    </div>
+                  </div>
+                  <div class="ols-result-pill">
+                    <span class="ols-result-tag">Resultado</span>
+                    <span>$e^k - 1 = 37{,}55\%/\text{ano}$ · Duplicação: $\dfrac{\ln 2}{k} \approx 2{,}17\text{ anos}$</span>
+                  </div>
+                </div>
+                <aside class="ols-meaning-card">
+                  <p class="ols-meaning-eyebrow">Cálculo e significado</p>
+                  <p class="ols-meaning-text"><strong>Como calculamos:</strong> aplicamos mínimos quadrados sobre $(t, \ln y)$, dividindo $3.411{,}31$ por $10.700$ para achar $k \approx 0{,}3188$; depois convertemos para taxa anual ($e^k - 1$) e tempo de dobra ($\ln 2 / k$).</p>
+                  <span class="ols-meaning-note"><strong>Significado:</strong> os transistores crescem <strong>$37{,}55\%$ ao ano</strong> e dobram a cada <strong>$2{,}17$ anos</strong> — confirmando numericamente a Lei de Moore.</span>
+                </aside>
+              </div>
+
+              <!-- ETAPA 3 -->
+              <div class="ols-panel" id="exp-panel-3" role="tabpanel" data-ols-panel="3">
+                <div class="ols-calc-col">
+                  <div class="ols-step-head">
+                    <span class="ols-step-badge">Etapa 3 de 4</span>
+                    <h3 class="ols-step-title">Intercepto ($\ln A$) e retorno à escala original ($A$)</h3>
+                  </div>
+                  <div class="ols-math-box">
+                    $$\ln A = \overline{\ln y} - k\,\bar{t} \implies A = e^{\ln A}$$
+                    <div class="ols-detail-only">
+                      $$\ln A = 16{,}3853 - (0{,}31881)(26{,}3333) = 7{,}9898 \implies A = e^{7{,}9898} \approx 2.950{,}8$$
+                    </div>
+                  </div>
+                  <div class="ols-result-pill">
+                    <span class="ols-result-tag">Função final</span>
+                    <span>$f_E(t) = 2.950{,}8 \cdot e^{0{,}3188\,t}$</span>
+                  </div>
+                </div>
+                <aside class="ols-meaning-card">
+                  <p class="ols-meaning-eyebrow">Cálculo e significado</p>
+                  <p class="ols-meaning-text"><strong>Como calculamos:</strong> isolamos o intercepto $\ln A = 7{,}9898$ na reta logarítmica e aplicamos a função inversa exponencial ($A = e^{\ln A}$) para devolver o parâmetro inicial à escala real de transistores.</p>
+                  <span class="ols-meaning-note"><strong>Significado:</strong> em 1971 ($t = 0$), o modelo estima <strong>$2.951$ transistores</strong> — positivo e muito próximo dos <strong>$2.300$ reais</strong> do 4004 (contra $-2{,}89\text{ bi}$ do linear).</span>
+                </aside>
+              </div>
+
+              <!-- ETAPA 4 -->
+              <div class="ols-panel" id="exp-panel-4" role="tabpanel" data-ols-panel="4">
+                <div class="ols-calc-col">
+                  <div class="ols-step-head">
+                    <span class="ols-step-badge">Etapa 4 de 4</span>
+                    <h3 class="ols-step-title">Qualidade do ajuste ($R^2$) e Projeção 2030 ($t = 59$)</h3>
+                  </div>
+                  <div class="ols-math-box">
+                    $$R^2_{\ln} = 1 - \frac{SQ_{\text{res}}}{SQ_{\text{tot}}} = 1 - \frac{0{,}1922}{181{,}4542} = 0{,}9989$$
+                    <div class="ols-detail-only">
+                      $$f_E(59) = 2.950{,}83 \cdot e^{0{,}31881 \times 59} \approx 435{,}5\text{ bilhões}$$
+                    </div>
+                  </div>
+                  <div class="ols-result-pill">
+                    <span class="ols-result-tag">Diagnóstico</span>
+                    <span>$R^2_{\ln} = 0{,}9989$ ($99{,}9\%$) · $R^2_y = 0{,}9811$ · $f_E(59) \approx 435{,}5\text{ bi}$</span>
+                  </div>
+                </div>
+                <aside class="ols-meaning-card">
+                  <p class="ols-meaning-eyebrow">Cálculo e significado</p>
+                  <p class="ols-meaning-text"><strong>Como calculamos:</strong> comparamos o erro residual ($0{,}1922$) com a variação total ($181{,}4542$) em $\ln y$ (e também na escala original $y$, dando $R^2 = 0{,}9811$), e avaliamos $f_E(59)$ para projetar 2030.</p>
+                  <span class="ols-meaning-note"><strong>Significado:</strong> o modelo explica <strong>$99{,}9\%$</strong> da variação linearizada (<strong>$98{,}1\%$</strong> na escala real) e projeta <strong>$435{,}5\text{ bi}$</strong> em 2030 mantendo o ritmo histórico.</span>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </article>
+        <aside class="notes">
+          [Parte 2 — Pessoa 2] Conduza as 4 etapas da linearização logarítmica (ou clique em "Todas" para visão panorâmica): (1) Aplicamos z = ln(y) nos 6 chips, comprimindo de 2.300 até 16 bilhões no intervalo 7,74 a 23,50, com Σln(y) = 98,31 e Σ(t·ln y) = 3.157,42. (2) Aplicando mínimos quadrados em (t, ln y), obtemos k = 3.411,31 / 10.700 ≈ 0,3188/ano, equivalente a 37,55% ao ano e duplicação a cada 2,17 anos. (3) Isolamos ln(A) = 7,9898 e voltamos à escala real com A = e^(7,9898) ≈ 2.950,8 — muito próximo dos 2.300 reais do Intel 4004. (4) O resíduo é quase zero (0,1922 frente a 181,45), gerando R² = 0,9989 na forma linearizada (0,9811 na escala real) e projeção de 435,5 bilhões para 2030.
+        </aside>
+      </section>
+
       <!-- 7. ANÁLISE GRÁFICA (PARTE 2 · PESSOA 2) -->
       <section data-bg-mode="constellation">
         <article class="slide-shell">
@@ -2710,81 +2857,82 @@
       }
 
       function initLinearOlsStepper() {
-        const root = document.getElementById("ols-stepper");
-        const panelsWrap = document.getElementById("ols-panels");
-        const counter = document.getElementById("ols-counter");
-        const progressFill = document.getElementById("ols-progress-fill");
-        const prevBtn = document.getElementById("ols-prev-btn");
-        const nextBtn = document.getElementById("ols-next-btn");
-        if (!root || !panelsWrap) return;
+        document.querySelectorAll(".ols-workspace").forEach((root) => {
+          const panelsWrap = root.querySelector(".ols-panels");
+          const counter = root.querySelector(".ols-counter");
+          const progressFill = root.querySelector(".ols-progress-fill");
+          const prevBtn = root.querySelector("#ols-prev-btn, [data-ols-prev]");
+          const nextBtn = root.querySelector("#ols-next-btn, [data-ols-next]");
+          if (!panelsWrap) return;
 
-        const chips = Array.from(root.querySelectorAll("[data-ols-step]"));
-        const panels = Array.from(panelsWrap.querySelectorAll("[data-ols-panel]"));
-        const totalSteps = panels.length;
-        let currentMode = "1";
+          const chips = Array.from(root.querySelectorAll("[data-ols-step]"));
+          const panels = Array.from(panelsWrap.querySelectorAll("[data-ols-panel]"));
+          const totalSteps = panels.length;
+          let currentMode = "1";
 
-        function setMode(mode) {
-          currentMode = mode === "all" ? "all" : String(Math.max(1, Math.min(totalSteps, Number(mode) || 1)));
-          const isAll = currentMode === "all";
+          function setMode(mode) {
+            currentMode = mode === "all" ? "all" : String(Math.max(1, Math.min(totalSteps, Number(mode) || 1)));
+            const isAll = currentMode === "all";
 
-          panelsWrap.classList.toggle("is-all-view", isAll);
+            panelsWrap.classList.toggle("is-all-view", isAll);
+
+            chips.forEach((chip) => {
+              const active = chip.dataset.olsStep === currentMode;
+              chip.classList.toggle("is-active", active);
+              chip.setAttribute("aria-selected", active ? "true" : "false");
+            });
+
+            panels.forEach((panel) => {
+              const active = isAll || panel.dataset.olsPanel === currentMode;
+              panel.classList.toggle("is-active", active);
+            });
+
+            if (counter) {
+              counter.textContent = isAll ? `${totalSteps}/${totalSteps} · Todas` : `Etapa ${currentMode}/${totalSteps}`;
+            }
+
+            if (progressFill) {
+              const pct = isAll ? 100 : (Number(currentMode) / totalSteps) * 100;
+              progressFill.style.width = `${pct}%`;
+            }
+
+            if (prevBtn) {
+              prevBtn.disabled = isAll || Number(currentMode) <= 1;
+            }
+            if (nextBtn) {
+              nextBtn.disabled = isAll || Number(currentMode) >= totalSteps;
+            }
+          }
 
           chips.forEach((chip) => {
-            const active = chip.dataset.olsStep === currentMode;
-            chip.classList.toggle("is-active", active);
-            chip.setAttribute("aria-selected", active ? "true" : "false");
+            chip.addEventListener("click", (event) => {
+              event.stopPropagation();
+              setMode(chip.dataset.olsStep || "1");
+            });
+          });
+
+          prevBtn?.addEventListener("click", (event) => {
+            event.stopPropagation();
+            if (currentMode === "all") return;
+            setMode(String(Number(currentMode) - 1));
+          });
+
+          nextBtn?.addEventListener("click", (event) => {
+            event.stopPropagation();
+            if (currentMode === "all") return;
+            setMode(String(Number(currentMode) + 1));
           });
 
           panels.forEach((panel) => {
-            const active = isAll || panel.dataset.olsPanel === currentMode;
-            panel.classList.toggle("is-active", active);
+            panel.addEventListener("click", (event) => {
+              if (!panelsWrap.classList.contains("is-all-view")) return;
+              event.stopPropagation();
+              setMode(panel.dataset.olsPanel || "1");
+            });
           });
 
-          if (counter) {
-            counter.textContent = isAll ? `4/${totalSteps} · Todas` : `Etapa ${currentMode}/${totalSteps}`;
-          }
-
-          if (progressFill) {
-            const pct = isAll ? 100 : (Number(currentMode) / totalSteps) * 100;
-            progressFill.style.width = `${pct}%`;
-          }
-
-          if (prevBtn) {
-            prevBtn.disabled = isAll || Number(currentMode) <= 1;
-          }
-          if (nextBtn) {
-            nextBtn.disabled = isAll || Number(currentMode) >= totalSteps;
-          }
-        }
-
-        chips.forEach((chip) => {
-          chip.addEventListener("click", (event) => {
-            event.stopPropagation();
-            setMode(chip.dataset.olsStep || "1");
-          });
+          setMode("1");
         });
-
-        prevBtn?.addEventListener("click", (event) => {
-          event.stopPropagation();
-          if (currentMode === "all") return;
-          setMode(String(Number(currentMode) - 1));
-        });
-
-        nextBtn?.addEventListener("click", (event) => {
-          event.stopPropagation();
-          if (currentMode === "all") return;
-          setMode(String(Number(currentMode) + 1));
-        });
-
-        panels.forEach((panel) => {
-          panel.addEventListener("click", (event) => {
-            if (!panelsWrap.classList.contains("is-all-view")) return;
-            event.stopPropagation();
-            setMode(panel.dataset.olsPanel || "1");
-          });
-        });
-
-        setMode("1");
       }
 
       prepareBlurText();
