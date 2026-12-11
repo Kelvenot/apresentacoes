@@ -1612,9 +1612,9 @@
                   </div>
                 </div>
                 <aside class="ols-meaning-card">
-                  <p class="ols-meaning-eyebrow">O que esse resultado significa</p>
-                  <p class="ols-meaning-text">Os somatórios condensam os 6 chips de 1971–2020 nas estatísticas de entrada do método dos mínimos quadrados. A reta ajustada obrigatoriamente passa pelo ponto médio $(\bar{t}, \bar{y})$.</p>
-                  <span class="ols-meaning-note">Atenção: o Apple M1 ($16\text{ bi}$) responde sozinho por $85{,}4\%$ de $\sum y$ — primeiro indício de que o crescimento é explosivo, não constante.</span>
+                  <p class="ols-meaning-eyebrow">Cálculo e significado</p>
+                  <p class="ols-meaning-text"><strong>Como calculamos:</strong> somamos os 6 valores de tempo ($t$) e de transistores ($y$), dividimos por $n = 6$ para obter as médias $(\bar{t}, \bar{y})$ e acumulamos $t^2$ e $t \cdot y$ — insumos que alimentam a fórmula dos mínimos quadrados.</p>
+                  <span class="ols-meaning-note"><strong>Significado:</strong> a reta passa por $(\bar{t}, \bar{y})$, mas o Apple M1 ($16\text{ bi}$) concentra sozinho $85{,}4\%$ de $\sum y$, puxando a média para cima e sinalizando crescimento explosivo.</span>
                 </aside>
               </div>
 
@@ -1637,9 +1637,9 @@
                   </div>
                 </div>
                 <aside class="ols-meaning-card">
-                  <p class="ols-meaning-eyebrow">O que esse resultado significa</p>
-                  <p class="ols-meaning-text">O modelo linear assume um acréscimo fixo de <strong>$228{,}12$ milhões de transistores por ano</strong> — o mesmo salto aditivo tanto em 1971 (era dos milhares) quanto em 2020 (era dos bilhões).</p>
-                  <span class="ols-meaning-note">Taxa fixa anual superestima drasticamente os chips antigos e subestima os chips modernos.</span>
+                  <p class="ols-meaning-eyebrow">Cálculo e significado</p>
+                  <p class="ols-meaning-text"><strong>Como calculamos:</strong> nos mínimos quadrados, dividimos a covariância entre tempo e transistores ($2{,}4409 \times 10^{12}$) pela dispersão do tempo ($10.700$), achando a inclinação $a$ que minimiza o erro quadrático total.</p>
+                  <span class="ols-meaning-note"><strong>Significado:</strong> impõe um acréscimo fixo de <strong>$228{,}12$ milhões/ano</strong> — enorme demais para 1971 (milhares) e pequeno demais para 2020 (bilhões).</span>
                 </aside>
               </div>
 
@@ -1662,9 +1662,9 @@
                   </div>
                 </div>
                 <aside class="ols-meaning-card">
-                  <p class="ols-meaning-eyebrow">O que esse resultado significa</p>
-                  <p class="ols-meaning-text">Para alcançar os $16\text{ bi}$ de 2020 com inclinação constante, a reta precisa iniciar em <strong>$-2{,}89$ bilhões</strong> em 1971 ($t = 0$) — valor fisicamente impossível — e só fica positiva em meados de <strong>1983</strong> ($t_0 \approx 12{,}65$).</p>
-                  <span class="ols-meaning-note">Em 1971 (4004) e 1982 (286), o modelo prevê transistores negativos (−2,89 bi e −376,5 mi).</span>
+                  <p class="ols-meaning-eyebrow">Cálculo e significado</p>
+                  <p class="ols-meaning-text"><strong>Como calculamos:</strong> isolamos $b = \bar{y} - a\,\bar{t}$, subtraindo o avanço linear até o ponto médio ($6{,}01\text{ bi}$) da média real ($\bar{y} = 3{,}12\text{ bi}$); depois igualamos $a\,t_0 + b = 0$ para achar a raiz $t_0 = -b/a$.</p>
+                  <span class="ols-meaning-note"><strong>Significado:</strong> a reta inicia em <strong>$-2{,}89\text{ bi}$</strong> em 1971 (impossível), gera valores negativos no 4004 e 286 e só cruza zero em meados de <strong>1983</strong> ($t_0 \approx 12{,}65$).</span>
                 </aside>
               </div>
 
@@ -1687,9 +1687,9 @@
                   </div>
                 </div>
                 <aside class="ols-meaning-card">
-                  <p class="ols-meaning-eyebrow">O que esse resultado significa</p>
-                  <p class="ols-meaning-text">A reta explica apenas <strong>$45{,}4\%$</strong> da variação real dos dados e projeta <strong>$10{,}57$ bilhões</strong> para 2030 — <strong>menos</strong> do que o Apple M1 já tinha em 2020 ($16$ bilhões).</p>
-                  <span class="ols-meaning-note">Conclusão da Parte 1: o modelo linear falha na origem e na projeção, motivando o modelo exponencial.</span>
+                  <p class="ols-meaning-eyebrow">Cálculo e significado</p>
+                  <p class="ols-meaning-text"><strong>Como calculamos:</strong> comparamos o erro residual ($SQ_{\text{res}} = \sum (y_i - \hat{y}_i)^2$) com a variação total ($SQ_{\text{tot}} = \sum (y_i - \bar{y})^2$) em $R^2 = 1 - SQ_{\text{res}}/SQ_{\text{tot}}$, e substituímos $t = 59$ em $f_L(t)$ para 2030.</p>
+                  <span class="ols-meaning-note"><strong>Significado:</strong> a reta explica só <strong>$45{,}4\%$</strong> dos dados e projeta <strong>$10{,}57\text{ bi}$</strong> em 2030 — menos que o Apple M1 de 2020 ($16\text{ bi}$), motivando o modelo exponencial.</span>
                 </aside>
               </div>
             </div>
