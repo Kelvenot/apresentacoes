@@ -700,6 +700,122 @@
       opacity: 1;
     }
 
+    .chart-guide-line {
+      stroke: #94a3b8;
+      stroke-width: 1.1;
+      stroke-dasharray: 3 4;
+      opacity: 0.45;
+      transition: opacity 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .chart-guide-tick {
+      stroke: #0f294a;
+      stroke-width: 1.8;
+      opacity: 0.7;
+    }
+
+    .chart-hit {
+      fill: transparent;
+      cursor: pointer;
+    }
+
+    .chart-hit:focus-visible {
+      outline: none;
+    }
+
+    .chart-hit:focus-visible + .chart-point,
+    .chart-point.is-active {
+      r: 8;
+    }
+
+    .chart-inspector {
+      margin-top: 0.55rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem 0.9rem;
+      padding: 0.55rem 0.85rem;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      color: #09152b;
+    }
+
+    .chart-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .chart-chip {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-family: "Fira Code", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .chart-chip:hover {
+      border-color: #0891b2;
+      color: #0369a1;
+      background: #f0f9ff;
+    }
+
+    .chart-chip.is-active {
+      background: #0f294a;
+      border-color: #0f294a;
+      color: #ffffff;
+    }
+
+    .chart-chip:focus-visible {
+      outline: 2px solid #0891b2;
+      outline-offset: 2px;
+    }
+
+    .chart-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 1rem;
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+
+    .chart-readout-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      white-space: nowrap;
+    }
+
+    .chart-dot-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .chart-readout strong {
+      font-family: "Fira Code", monospace;
+      font-weight: 600;
+    }
+
+    .chart-readout-hint {
+      color: #475569;
+      font-style: italic;
+    }
+
     @keyframes pulseSwitch {
       0%, 45% { fill: #94a3b8; }
       55%, 100% { fill: #0891b2; }
@@ -1082,7 +1198,7 @@
             <h2 data-blur-text>Escala logarítmica evidencia aderência exponencial até 2030</h2>
           </header>
           <figure data-stagger style="margin: 0; width: 100%;">
-            <svg viewBox="0 0 1120 455" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: auto; max-height: 52vh; display: block;" role="img" aria-label="Gráfico comparativo em escala logarítmica dos modelos linear e exponencial até 2030">
+            <svg id="moore-chart-svg" viewBox="0 0 1120 455" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: auto; max-height: 48vh; display: block;" role="img" aria-label="Gráfico comparativo em escala logarítmica dos modelos linear e exponencial até 2030, com projeções nos eixos e valores reais de cada processador">
               <g stroke="#cbd5e1" stroke-width="1">
                 <line x1="110" y1="395" x2="1060" y2="395" />
                 <line x1="110" y1="315.2" x2="1060" y2="315.2" />
@@ -1098,6 +1214,40 @@
               <rect x="879" y="36" width="181" height="359" fill="#0891b2" fill-opacity="0.07" />
               <line x1="879" y1="36" x2="879" y2="395" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 5" />
               <text x="969" y="378" text-anchor="middle" font-family="Fira Code, monospace" font-size="14" fill="#0369a1" font-weight="600">PROJEÇÃO 2020–2030</text>
+
+              <!-- Linhas guia sutis mostrando onde cada dado real bate nos eixos X e Y -->
+              <g aria-hidden="true">
+                <!-- 4004 (140.2, 380.6) -->
+                <line class="chart-guide-line" x1="140.2" y1="380.6" x2="140.2" y2="395" />
+                <line class="chart-guide-line" x1="110" y1="380.6" x2="140.2" y2="380.6" />
+                <line class="chart-guide-tick" x1="140.2" y1="395" x2="140.2" y2="401" />
+                <line class="chart-guide-tick" x1="104" y1="380.6" x2="110" y2="380.6" />
+                <!-- 286 (306.0, 310.2) -->
+                <line class="chart-guide-line" x1="306.0" y1="310.2" x2="306.0" y2="395" />
+                <line class="chart-guide-line" x1="110" y1="310.2" x2="306.0" y2="310.2" />
+                <line class="chart-guide-tick" x1="306.0" y1="395" x2="306.0" y2="401" />
+                <line class="chart-guide-tick" x1="104" y1="310.2" x2="110" y2="310.2" />
+                <!-- Pentium (471.9, 255.7) -->
+                <line class="chart-guide-line" x1="471.9" y1="255.7" x2="471.9" y2="395" />
+                <line class="chart-guide-line" x1="110" y1="255.7" x2="471.9" y2="255.7" />
+                <line class="chart-guide-tick" x1="471.9" y1="395" x2="471.9" y2="401" />
+                <line class="chart-guide-tick" x1="104" y1="255.7" x2="110" y2="255.7" />
+                <!-- Pentium 4 (637.8, 191.7) -->
+                <line class="chart-guide-line" x1="637.8" y1="191.7" x2="637.8" y2="395" />
+                <line class="chart-guide-line" x1="110" y1="191.7" x2="637.8" y2="191.7" />
+                <line class="chart-guide-tick" x1="637.8" y1="395" x2="637.8" y2="401" />
+                <line class="chart-guide-tick" x1="104" y1="191.7" x2="110" y2="191.7" />
+                <!-- Haswell-E (788.6, 139.1) -->
+                <line class="chart-guide-line" x1="788.6" y1="139.1" x2="788.6" y2="395" />
+                <line class="chart-guide-line" x1="110" y1="139.1" x2="788.6" y2="139.1" />
+                <line class="chart-guide-tick" x1="788.6" y1="395" x2="788.6" y2="401" />
+                <line class="chart-guide-tick" x1="104" y1="139.1" x2="110" y2="139.1" />
+                <!-- Apple M1 (879.0, 107.6) -->
+                <line class="chart-guide-line" x1="879.0" y1="107.6" x2="879.0" y2="395" />
+                <line class="chart-guide-line" x1="110" y1="107.6" x2="879.0" y2="107.6" />
+                <line class="chart-guide-tick" x1="879.0" y1="395" x2="879.0" y2="401" />
+                <line class="chart-guide-tick" x1="104" y1="107.6" x2="110" y2="107.6" />
+              </g>
 
               <g font-family="Fira Code, monospace" font-size="15" fill="#1e293b" text-anchor="end">
                 <text x="98" y="399">10³ (1 mil)</text>
@@ -1129,39 +1279,61 @@
 
               <line class="exp-line-draw" x1="140.2" y1="376.3" x2="1029.8" y2="50.4" stroke="#0891b2" stroke-width="3.2" />
 
+              <!-- Camada dinâmica de destaque (onde o item bate nos eixos e nos modelos) -->
+              <g id="chart-active-layer" aria-hidden="true"></g>
+
               <g fill="#0f294a" stroke="#ffffff" stroke-width="2">
-                <circle class="chart-point" style="--pt-i: 0;" cx="140.2" cy="380.6" r="6" />
-                <circle class="chart-point" style="--pt-i: 1;" cx="306.0" cy="310.2" r="6" />
-                <circle class="chart-point" style="--pt-i: 2;" cx="471.9" cy="255.7" r="6" />
-                <circle class="chart-point" style="--pt-i: 3;" cx="637.8" cy="191.7" r="6" />
-                <circle class="chart-point" style="--pt-i: 4;" cx="788.6" cy="139.1" r="6" />
-                <circle class="chart-point" style="--pt-i: 5;" cx="879.0" cy="107.6" r="6" />
+                <circle class="chart-hit" data-chart-proc="4004" cx="140.2" cy="380.6" r="16" tabindex="0" role="button" aria-label="Intel 4004: dado real 2.300 transistores em 1971" />
+                <circle class="chart-point" data-chart-dot="4004" style="--pt-i: 0;" cx="140.2" cy="380.6" r="6" />
+                <circle class="chart-hit" data-chart-proc="286" cx="306.0" cy="310.2" r="16" tabindex="0" role="button" aria-label="Intel 286: dado real 134 mil transistores em 1982" />
+                <circle class="chart-point" data-chart-dot="286" style="--pt-i: 1;" cx="306.0" cy="310.2" r="6" />
+                <circle class="chart-hit" data-chart-proc="pentium" cx="471.9" cy="255.7" r="16" tabindex="0" role="button" aria-label="Pentium: dado real 3,1 milhões de transistores em 1993" />
+                <circle class="chart-point" data-chart-dot="pentium" style="--pt-i: 2;" cx="471.9" cy="255.7" r="6" />
+                <circle class="chart-hit" data-chart-proc="pentium4" cx="637.8" cy="191.7" r="16" tabindex="0" role="button" aria-label="Pentium 4: dado real 125 milhões de transistores em 2004" />
+                <circle class="chart-point" data-chart-dot="pentium4" style="--pt-i: 3;" cx="637.8" cy="191.7" r="6" />
+                <circle class="chart-hit" data-chart-proc="haswell-e" cx="788.6" cy="139.1" r="16" tabindex="0" role="button" aria-label="Core i7 Haswell-E: dado real 2,6 bilhões de transistores em 2014" />
+                <circle class="chart-point" data-chart-dot="haswell-e" style="--pt-i: 4;" cx="788.6" cy="139.1" r="6" />
+                <circle class="chart-hit" data-chart-proc="m1" cx="879.0" cy="107.6" r="16" tabindex="0" role="button" aria-label="Apple M1: dado real 16 bilhões de transistores em 2020" />
+                <circle class="chart-point" data-chart-dot="m1" style="--pt-i: 5;" cx="879.0" cy="107.6" r="6" />
               </g>
 
               <circle class="chart-point" style="--pt-i: 6;" cx="1029.8" cy="50.4" r="6.5" fill="#0891b2" stroke="#ffffff" stroke-width="2" />
               <circle class="chart-point" style="--pt-i: 6;" cx="1029.8" cy="114.8" r="5.5" fill="#475569" stroke="#ffffff" stroke-width="2" />
 
-              <g font-family="Inter, sans-serif" font-size="15" fill="#09152b" font-weight="500">
-                <text x="152" y="385">4004</text>
-                <text x="295" y="301" text-anchor="end">286</text>
-                <text x="484" y="264">Pentium</text>
-                <text x="650" y="200">Pentium 4</text>
-                <text x="798" y="160">Haswell-E</text>
-                <text x="868" y="96" text-anchor="end">Apple M1 (16 bi)</text>
+              <g font-family="Inter, sans-serif" font-size="14.5" fill="#09152b" font-weight="600">
+                <text x="152" y="386">4004 · 2,3 mil</text>
+                <text x="295" y="302" text-anchor="end">286 · 134 mil</text>
+                <text x="484" y="264">Pentium · 3,1 mi</text>
+                <text x="650" y="200">Pentium 4 · 125 mi</text>
+                <text x="799" y="159">Haswell-E · 2,6 bi</text>
+                <text x="868" y="95" text-anchor="end">Apple M1 · 16 bi</text>
                 <text x="1018" y="45" text-anchor="end" fill="#0369a1" font-weight="700">435,5 bi (Exp. 2030)</text>
                 <text x="1018" y="142" text-anchor="end" fill="#1e293b" font-weight="600">10,6 bi (Lin. 2030)</text>
               </g>
 
               <g transform="translate(134, 52)">
-                <rect x="0" y="0" width="335" height="92" rx="8" fill="#ffffff" fill-opacity="0.96" stroke="#94a3b8" />
+                <rect x="0" y="0" width="355" height="92" rx="8" fill="#ffffff" fill-opacity="0.96" stroke="#94a3b8" />
                 <circle cx="20" cy="24" r="5" fill="#0f294a" />
-                <text x="34" y="29" font-family="Inter, sans-serif" font-size="15" fill="#09152b">Dados reais (1971–2020)</text>
+                <text x="34" y="29" font-family="Inter, sans-serif" font-size="14.5" fill="#09152b">Dado real + projeção nos eixos</text>
                 <line x1="12" y1="49" x2="28" y2="49" stroke="#0891b2" stroke-width="3" />
-                <text x="34" y="54" font-family="Inter, sans-serif" font-size="15" fill="#0369a1" font-weight="600">Exponencial f_E(t) = A·e^(kt)</text>
+                <text x="34" y="54" font-family="Inter, sans-serif" font-size="14.5" fill="#0369a1" font-weight="600">Exponencial f_E(t) = A·e^(kt)</text>
                 <line x1="12" y1="74" x2="28" y2="74" stroke="#475569" stroke-width="2.5" stroke-dasharray="5 4" />
-                <text x="34" y="79" font-family="Inter, sans-serif" font-size="15" fill="#1e293b">Linear f_L(t) = at + b</text>
+                <text x="34" y="79" font-family="Inter, sans-serif" font-size="14.5" fill="#1e293b">Linear f_L(t) = at + b</text>
               </g>
             </svg>
+            <div class="chart-inspector" id="moore-chart-inspector">
+              <div class="chart-chips" role="group" aria-label="Selecionar processador no gráfico">
+                <button type="button" class="chart-chip" data-chart-chip="4004">4004</button>
+                <button type="button" class="chart-chip" data-chart-chip="286">286</button>
+                <button type="button" class="chart-chip" data-chart-chip="pentium">Pentium</button>
+                <button type="button" class="chart-chip" data-chart-chip="pentium4">Pentium 4</button>
+                <button type="button" class="chart-chip" data-chart-chip="haswell-e">Haswell-E</button>
+                <button type="button" class="chart-chip" data-chart-chip="m1">Apple M1</button>
+              </div>
+              <div class="chart-readout" id="moore-chart-readout" aria-live="polite">
+                <span class="chart-readout-hint">Passe o mouse ou clique em um chip para comparar onde ele bate nos modelos e onde está o dado real.</span>
+              </div>
+            </div>
           </figure>
         </article>
         <aside class="notes">
@@ -1771,9 +1943,226 @@
         return { closeDrawer };
       }
 
+      function initChartInspector() {
+        const svg = document.getElementById("moore-chart-svg");
+        const activeLayer = document.getElementById("chart-active-layer");
+        const readout = document.getElementById("moore-chart-readout");
+        if (!svg || !activeLayer || !readout) return;
+
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const defaultHint = '<span class="chart-readout-hint">Passe o mouse ou clique em um chip para comparar onde ele bate nos modelos e onde está o dado real.</span>';
+
+        const CHART_ITEMS = {
+          "4004": {
+            name: "Intel 4004",
+            year: 1971,
+            t: 0,
+            cx: 140.2,
+            cyReal: 380.6,
+            cyExp: 376.3,
+            cyLin: null,
+            realLabel: "2.300",
+            realShort: "2,3 mil",
+            expLabel: "2.951",
+            linLabel: "−2,89 bi (fora da escala)"
+          },
+          "286": {
+            name: "Intel 286",
+            year: 1982,
+            t: 11,
+            cx: 306.0,
+            cyReal: 310.2,
+            cyExp: 315.5,
+            cyLin: null,
+            realLabel: "134 mil",
+            realShort: "134 mil",
+            expLabel: "98,4 mil",
+            linLabel: "−382 mi (fora da escala)"
+          },
+          "pentium": {
+            name: "Pentium",
+            year: 1993,
+            t: 22,
+            cx: 471.9,
+            cyReal: 255.7,
+            cyExp: 254.8,
+            cyLin: 142.6,
+            realLabel: "3,1 mi",
+            realShort: "3,1 mi",
+            expLabel: "3,28 mi",
+            linLabel: "2,13 bi"
+          },
+          "pentium4": {
+            name: "Pentium 4",
+            year: 2004,
+            t: 33,
+            cx: 637.8,
+            cyReal: 191.7,
+            cyExp: 194.0,
+            cyLin: 129.1,
+            realLabel: "125 mi",
+            realShort: "125 mi",
+            expLabel: "109,4 mi",
+            linLabel: "4,63 bi"
+          },
+          "haswell-e": {
+            name: "Core i7 Haswell-E",
+            year: 2014,
+            t: 43,
+            cx: 788.6,
+            cyReal: 139.1,
+            cyExp: 138.8,
+            cyLin: 122.2,
+            realLabel: "2,6 bi",
+            realShort: "2,6 bi",
+            expLabel: "2,65 bi",
+            linLabel: "6,91 bi"
+          },
+          "m1": {
+            name: "Apple M1",
+            year: 2020,
+            t: 49,
+            cx: 879.0,
+            cyReal: 107.6,
+            cyExp: 105.6,
+            cyLin: 119.0,
+            realLabel: "16 bi",
+            realShort: "16 bi",
+            expLabel: "17,95 bi",
+            linLabel: "8,28 bi"
+          }
+        };
+
+        const chips = Array.from(document.querySelectorAll("[data-chart-chip]"));
+        const hits = Array.from(svg.querySelectorAll("[data-chart-proc]"));
+        const dots = Array.from(svg.querySelectorAll("[data-chart-dot]"));
+        let pinnedKey = null;
+
+        function svgEl(tag, attrs, text) {
+          const el = document.createElementNS(SVG_NS, tag);
+          for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, String(v));
+          }
+          if (text !== undefined) el.textContent = text;
+          return el;
+        }
+
+        function renderSelection(key) {
+          activeLayer.innerHTML = "";
+          chips.forEach((chip) => chip.classList.toggle("is-active", chip.dataset.chartChip === key));
+          dots.forEach((dot) => dot.classList.toggle("is-active", dot.dataset.chartDot === key));
+
+          const item = key ? CHART_ITEMS[key] : null;
+          if (!item) {
+            readout.innerHTML = defaultHint;
+            return;
+          }
+
+          // Linha vertical do ponto real até o eixo X (onde bate em t/ano)
+          activeLayer.appendChild(svgEl("line", {
+            x1: item.cx, y1: item.cyReal, x2: item.cx, y2: 395,
+            stroke: "#0f294a", "stroke-width": 2, "stroke-dasharray": "4 3"
+          }));
+
+          // Linha horizontal do ponto real até o eixo Y (onde bate na escala log)
+          activeLayer.appendChild(svgEl("line", {
+            x1: 110, y1: item.cyReal, x2: item.cx, y2: item.cyReal,
+            stroke: "#0f294a", "stroke-width": 2, "stroke-dasharray": "4 3"
+          }));
+
+          // Conexão vertical até onde bate no modelo linear (quando positivo)
+          if (item.cyLin !== null) {
+            activeLayer.appendChild(svgEl("line", {
+              x1: item.cx, y1: item.cyReal, x2: item.cx, y2: item.cyLin,
+              stroke: "#475569", "stroke-width": 1.8, "stroke-dasharray": "3 3"
+            }));
+            activeLayer.appendChild(svgEl("circle", {
+              cx: item.cx, cy: item.cyLin, r: 6,
+              fill: "#475569", stroke: "#ffffff", "stroke-width": 2
+            }));
+          }
+
+          // Marcador de onde bate no modelo exponencial
+          activeLayer.appendChild(svgEl("circle", {
+            cx: item.cx, cy: item.cyExp, r: 5.2,
+            fill: "#0891b2", stroke: "#ffffff", "stroke-width": 1.8
+          }));
+
+          // Anel de destaque no ponto do dado real
+          activeLayer.appendChild(svgEl("circle", {
+            cx: item.cx, cy: item.cyReal, r: 11.5,
+            fill: "none", stroke: "#0f294a", "stroke-width": 2.2, opacity: 0.85
+          }));
+
+          // Badge no eixo X (onde o item bate em t e ano)
+          const xText = `t=${item.t} (${item.year})`;
+          const xBadgeW = 104;
+          const xBadgeX = Math.max(112, Math.min(1058 - xBadgeW, item.cx - xBadgeW / 2));
+          activeLayer.appendChild(svgEl("rect", {
+            x: xBadgeX, y: 400, width: xBadgeW, height: 24, rx: 5, fill: "#0f294a"
+          }));
+          activeLayer.appendChild(svgEl("text", {
+            x: xBadgeX + xBadgeW / 2, y: 416.5, "text-anchor": "middle",
+            "font-family": "Fira Code, monospace", "font-size": 12.5, "font-weight": 600, fill: "#ffffff"
+          }, xText));
+
+          // Badge no eixo Y (onde o dado real bate no eixo vertical)
+          const yBadgeW = 76;
+          const yBadgeY = Math.max(36, Math.min(372, item.cyReal - 12));
+          activeLayer.appendChild(svgEl("rect", {
+            x: 28, y: yBadgeY, width: yBadgeW, height: 24, rx: 5, fill: "#0f294a"
+          }));
+          activeLayer.appendChild(svgEl("text", {
+            x: 28 + yBadgeW / 2, y: yBadgeY + 16.5, "text-anchor": "middle",
+            "font-family": "Fira Code, monospace", "font-size": 12.5, "font-weight": 600, fill: "#ffffff"
+          }, item.realShort));
+
+          readout.innerHTML = [
+            `<span class="chart-readout-pill"><span class="chart-dot-swatch" style="background:#0f294a;"></span>Dado real (${item.year}, t=${item.t}): <strong>${item.realLabel}</strong></span>`,
+            `<span class="chart-readout-pill"><span class="chart-dot-swatch" style="background:#0891b2;"></span>Bate no Exp.: <strong>${item.expLabel}</strong></span>`,
+            `<span class="chart-readout-pill"><span class="chart-dot-swatch" style="background:#475569;"></span>Bate no Linear: <strong>${item.linLabel}</strong></span>`
+          ].join("");
+        }
+
+        function togglePin(key) {
+          pinnedKey = pinnedKey === key ? null : key;
+          renderSelection(pinnedKey);
+        }
+
+        hits.forEach((hit) => {
+          const key = hit.dataset.chartProc;
+          hit.addEventListener("mouseenter", () => renderSelection(key));
+          hit.addEventListener("mouseleave", () => renderSelection(pinnedKey));
+          hit.addEventListener("focus", () => renderSelection(key));
+          hit.addEventListener("blur", () => renderSelection(pinnedKey));
+          hit.addEventListener("click", (event) => {
+            event.stopPropagation();
+            togglePin(key);
+          });
+          hit.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              event.stopPropagation();
+              togglePin(key);
+            }
+          });
+        });
+
+        chips.forEach((chip) => {
+          const key = chip.dataset.chartChip;
+          chip.addEventListener("mouseenter", () => renderSelection(key));
+          chip.addEventListener("mouseleave", () => renderSelection(pinnedKey));
+          chip.addEventListener("click", (event) => {
+            event.stopPropagation();
+            togglePin(key);
+          });
+        });
+      }
+
       prepareBlurText();
       prepareStagger();
       initSpotlightCards();
+      initChartInspector();
       const procDrawer = initProcessorDrawer();
       const bgController = initParticles();
 
