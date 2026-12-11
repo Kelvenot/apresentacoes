@@ -830,6 +830,387 @@
       animation-play-state: running;
     }
 
+    /* Slide 5B: Stepper interativo das etapas OLS (Modelo Linear) */
+    .slide-shell.slide-ols-steps {
+      padding: 50px 88px 42px;
+      gap: 20px;
+      grid-template-rows: auto 1fr;
+    }
+
+    .ols-workspace {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 14px;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .ols-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 10px 14px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+    }
+
+    .ols-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ols-chip {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: #f8fafc;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .ols-chip:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan-deep);
+      background: #f0f9ff;
+    }
+
+    .ols-chip.is-active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .ols-chip.ols-chip-all.is-active {
+      background: var(--accent-cyan-deep);
+      border-color: var(--accent-cyan-deep);
+      color: #ffffff;
+    }
+
+    .ols-chip:focus-visible,
+    .ols-nav-btn:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .ols-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ols-counter {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-cyan-deep);
+      min-width: 78px;
+      text-align: center;
+    }
+
+    .ols-nav-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--accent-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .ols-nav-btn:hover:not(:disabled) {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .ols-nav-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .ols-progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--surface-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ols-progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan));
+      border-radius: 999px;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ols-panels {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .ols-panel {
+      display: none;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .ols-panel.is-active {
+      display: grid;
+    }
+
+    .ols-calc-col {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .ols-step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ols-step-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(8, 145, 178, 0.12);
+      color: var(--accent-cyan-deep);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .ols-step-title {
+      font-family: var(--font-heading);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .ols-math-box {
+      padding: 14px 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-cyan);
+      border-radius: 10px;
+      font-size: 1.16rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+
+    .ols-math-box .katex-display {
+      margin: 0.35em 0;
+    }
+
+    .ols-sum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+    }
+
+    .ols-sum-item {
+      padding: 11px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .ols-sum-item-label {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ols-sum-item-val {
+      font-size: 1.12rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .ols-result-pill {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 13px 18px;
+      background: rgba(15, 41, 74, 0.06);
+      border: 1px solid rgba(15, 41, 74, 0.22);
+      border-radius: 12px;
+      color: var(--accent-primary);
+      font-size: 1.18rem;
+      font-weight: 600;
+    }
+
+    .ols-result-tag {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan-deep);
+    }
+
+    .ols-meaning-card {
+      background: linear-gradient(160deg, rgba(248, 250, 252, 0.96), rgba(240, 249, 255, 0.9));
+      border: 1px solid rgba(8, 145, 178, 0.34);
+      border-left: 4px solid var(--accent-cyan-deep);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: grid;
+      gap: 12px;
+      align-self: stretch;
+      align-content: center;
+    }
+
+    .ols-meaning-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-cyan-deep);
+      margin: 0;
+    }
+
+    .reveal .ols-meaning-text {
+      font-size: 1.14rem;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      max-width: none;
+      margin: 0;
+    }
+
+    .ols-meaning-note {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.38;
+      color: var(--accent-primary);
+      padding-top: 10px;
+      border-top: 1px solid rgba(8, 145, 178, 0.22);
+    }
+
+    /* Modo "Todas": grade 2x2 compacta sem overflow em 1600x900 */
+    .ols-panels.is-all-view {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ols-panels.is-all-view .ols-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 14px 18px;
+      align-items: start;
+      align-content: space-between;
+    }
+
+    .ols-panels.is-all-view .ols-calc-col {
+      gap: 7px;
+    }
+
+    .ols-panels.is-all-view .ols-step-title {
+      font-size: 1.06rem;
+    }
+
+    .ols-panels.is-all-view .ols-step-badge {
+      font-size: 0.72rem;
+      padding: 2px 9px;
+    }
+
+    .ols-panels.is-all-view .ols-math-box {
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+
+    .ols-panels.is-all-view .ols-math-box .katex-display {
+      margin: 0.12em 0;
+    }
+
+    .ols-panels.is-all-view .ols-detail-only {
+      display: none;
+    }
+
+    .ols-panels.is-all-view .ols-sum-grid {
+      gap: 6px 8px;
+    }
+
+    .ols-panels.is-all-view .ols-sum-item {
+      padding: 5px 9px;
+      gap: 1px;
+    }
+
+    .ols-panels.is-all-view .ols-sum-item-label {
+      font-size: 0.68rem;
+    }
+
+    .ols-panels.is-all-view .ols-sum-item-val {
+      font-size: 0.84rem;
+    }
+
+    .ols-panels.is-all-view .ols-result-pill {
+      padding: 6px 10px;
+      font-size: 0.88rem;
+    }
+
+    .ols-panels.is-all-view .ols-result-tag {
+      font-size: 0.7rem;
+    }
+
+    .ols-panels.is-all-view .ols-meaning-card {
+      padding: 8px 12px;
+      gap: 4px;
+    }
+
+    .ols-panels.is-all-view .ols-meaning-eyebrow {
+      font-size: 0.7rem;
+    }
+
+    .reveal .ols-panels.is-all-view .ols-meaning-text {
+      font-size: 0.84rem;
+      line-height: 1.32;
+    }
+
+    .ols-panels.is-all-view .ols-meaning-note {
+      display: none;
+    }
+
     .katex { font-size: 1.05em; }
 
     @media (prefers-reduced-motion: reduce) {
@@ -841,7 +1222,10 @@
       .svg-node,
       .exp-line-draw,
       .lin-line-fade,
-      .chart-point { transition: none !important; }
+      .chart-point,
+      .ols-chip,
+      .ols-nav-btn,
+      .ols-progress-fill { transition: none !important; }
       [data-blur-text] .rb-word,
       [data-stagger] > :not([data-blur-text]),
       .svg-node,
@@ -874,6 +1258,25 @@
       .svg-draw-path,
       .exp-line-draw {
         stroke-dashoffset: 0 !important;
+      }
+      .ols-toolbar,
+      .ols-progress-track {
+        display: none !important;
+      }
+      .ols-panels {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+      }
+      .ols-panels .ols-panel {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+        padding: 14px 18px !important;
+      }
+      .ols-panels .ols-detail-only,
+      .ols-panels .ols-meaning-note {
+        display: none !important;
       }
     }
   </style>
@@ -1146,7 +1549,154 @@
           </div>
         </article>
         <aside class="notes">
-          [Parte 1 — Pessoa 1] Pelo método dos mínimos quadrados, a reta ajustada gera a ≈ 2,28 × 10⁸ transistores/ano e b ≈ -2,89 × 10⁹. Aponte o erro inicial negativo: em 1971 (t = 0), o modelo prevê quase -3 bilhões de transistores, o que é fisicamente impossível, além de ter um R² baixo (0,454). Transição: "Como um crescimento linear constante não acompanha saltos multiplicativos, passo a palavra para a Parte 2, que apresenta o modelo exponencial."
+          [Parte 1 — Pessoa 1] Pelo método dos mínimos quadrados, a reta ajustada gera a ≈ 2,28 × 10⁸ transistores/ano e b ≈ -2,89 × 10⁹. Aponte o erro inicial negativo: em 1971 (t = 0), o modelo prevê quase -3 bilhões de transistores, o que é fisicamente impossível, além de ter um R² baixo (0,454). No próximo slide, mostre passo a passo como chegamos a cada um desses números.
+        </aside>
+      </section>
+
+      <!-- 5B. ETAPAS DE CÁLCULO DO MODELO LINEAR (PARTE 1 · PESSOA 1) -->
+      <section data-bg-mode="calm" id="slide-ols-steps">
+        <article class="slide-shell slide-ols-steps">
+          <header>
+            <h2 data-blur-text>Passo a passo dos mínimos quadrados no modelo linear</h2>
+          </header>
+
+          <div class="ols-workspace" data-stagger data-interactive id="ols-stepper">
+            <div class="ols-toolbar" role="toolbar" aria-label="Navegação das etapas do cálculo linear">
+              <div class="ols-chips" role="tablist" aria-label="Etapas do método dos mínimos quadrados">
+                <button type="button" class="ols-chip is-active" role="tab" aria-selected="true" aria-controls="ols-panel-1" data-ols-step="1">Etapa 1 · Somatórios</button>
+                <button type="button" class="ols-chip" role="tab" aria-selected="false" aria-controls="ols-panel-2" data-ols-step="2">Etapa 2 · Inclinação (a)</button>
+                <button type="button" class="ols-chip" role="tab" aria-selected="false" aria-controls="ols-panel-3" data-ols-step="3">Etapa 3 · Intercepto (b)</button>
+                <button type="button" class="ols-chip" role="tab" aria-selected="false" aria-controls="ols-panel-4" data-ols-step="4">Etapa 4 · R² e 2030</button>
+                <button type="button" class="ols-chip ols-chip-all" role="tab" aria-selected="false" data-ols-step="all">Todas</button>
+              </div>
+              <div class="ols-nav-group">
+                <button type="button" class="ols-nav-btn" id="ols-prev-btn" disabled aria-label="Etapa anterior">&larr; Anterior</button>
+                <span class="ols-counter" id="ols-counter" aria-live="polite">Etapa 1/4</span>
+                <button type="button" class="ols-nav-btn" id="ols-next-btn" aria-label="Próxima etapa">Próxima &rarr;</button>
+              </div>
+            </div>
+
+            <div class="ols-progress-track" aria-hidden="true">
+              <div class="ols-progress-fill" id="ols-progress-fill"></div>
+            </div>
+
+            <div class="ols-panels" id="ols-panels">
+              <!-- ETAPA 1 -->
+              <div class="ols-panel is-active" id="ols-panel-1" role="tabpanel" data-ols-panel="1">
+                <div class="ols-calc-col">
+                  <div class="ols-step-head">
+                    <span class="ols-step-badge">Etapa 1 de 4</span>
+                    <h3 class="ols-step-title">Somatórios e médias ($n = 6$ chips reais)</h3>
+                  </div>
+                  <div class="ols-sum-grid">
+                    <div class="ols-sum-item">
+                      <span class="ols-sum-item-label">Tempo decorrido ($t$)</span>
+                      <span class="ols-sum-item-val">$\sum t = 158 \;\Rightarrow\; \bar{t} \approx 26{,}33\text{ anos}$</span>
+                    </div>
+                    <div class="ols-sum-item">
+                      <span class="ols-sum-item-label">Transistores ($y$)</span>
+                      <span class="ols-sum-item-val">$\sum y = 1{,}8728 \times 10^{10} \;\Rightarrow\; \bar{y} \approx 3{,}12\text{ bi}$</span>
+                    </div>
+                    <div class="ols-sum-item">
+                      <span class="ols-sum-item-label">Soma dos quadrados de $t$</span>
+                      <span class="ols-sum-item-val">$\sum t^2 = 5.944$</span>
+                    </div>
+                    <div class="ols-sum-item">
+                      <span class="ols-sum-item-label">Produto cruzado ($t \cdot y$)</span>
+                      <span class="ols-sum-item-val">$\sum (t \cdot y) = 8{,}9999 \times 10^{11}$</span>
+                    </div>
+                  </div>
+                  <div class="ols-result-pill">
+                    <span class="ols-result-tag">Centro de massa</span>
+                    <span>$(\bar{t},\;\bar{y}) = (26{,}33\text{ anos};\; 3{,}1214 \times 10^9\text{ transistores})$</span>
+                  </div>
+                </div>
+                <aside class="ols-meaning-card">
+                  <p class="ols-meaning-eyebrow">O que esse resultado significa</p>
+                  <p class="ols-meaning-text">Os somatórios condensam os 6 chips de 1971–2020 nas estatísticas de entrada do método dos mínimos quadrados. A reta ajustada obrigatoriamente passa pelo ponto médio $(\bar{t}, \bar{y})$.</p>
+                  <span class="ols-meaning-note">Atenção: o Apple M1 ($16\text{ bi}$) responde sozinho por $85{,}4\%$ de $\sum y$ — primeiro indício de que o crescimento é explosivo, não constante.</span>
+                </aside>
+              </div>
+
+              <!-- ETAPA 2 -->
+              <div class="ols-panel" id="ols-panel-2" role="tabpanel" data-ols-panel="2">
+                <div class="ols-calc-col">
+                  <div class="ols-step-head">
+                    <span class="ols-step-badge">Etapa 2 de 4</span>
+                    <h3 class="ols-step-title">Coeficiente angular ($a$)</h3>
+                  </div>
+                  <div class="ols-math-box">
+                    $$a = \frac{n\sum (t \cdot y) - (\sum t)(\sum y)}{n\sum t^2 - (\sum t)^2}$$
+                    <div class="ols-detail-only">
+                      $$a = \frac{6(8{,}9999 \times 10^{11}) - (158)(1{,}8728 \times 10^{10})}{6(5.944) - 158^2} = \frac{2{,}4409 \times 10^{12}}{10.700}$$
+                    </div>
+                  </div>
+                  <div class="ols-result-pill">
+                    <span class="ols-result-tag">Resultado</span>
+                    <span>$a \approx 2{,}28 \times 10^8\text{ transistores/ano}$ ($228{,}12\text{ mi/ano}$)</span>
+                  </div>
+                </div>
+                <aside class="ols-meaning-card">
+                  <p class="ols-meaning-eyebrow">O que esse resultado significa</p>
+                  <p class="ols-meaning-text">O modelo linear assume um acréscimo fixo de <strong>$228{,}12$ milhões de transistores por ano</strong> — o mesmo salto aditivo tanto em 1971 (era dos milhares) quanto em 2020 (era dos bilhões).</p>
+                  <span class="ols-meaning-note">Taxa fixa anual superestima drasticamente os chips antigos e subestima os chips modernos.</span>
+                </aside>
+              </div>
+
+              <!-- ETAPA 3 -->
+              <div class="ols-panel" id="ols-panel-3" role="tabpanel" data-ols-panel="3">
+                <div class="ols-calc-col">
+                  <div class="ols-step-head">
+                    <span class="ols-step-badge">Etapa 3 de 4</span>
+                    <h3 class="ols-step-title">Intercepto linear ($b$) e raiz da reta</h3>
+                  </div>
+                  <div class="ols-math-box">
+                    $$b = \bar{y} - a\,\bar{t}$$
+                    <div class="ols-detail-only">
+                      $$b = 3{,}1214 \times 10^9 - (2{,}2812 \times 10^8)(26{,}3333) = 3{,}1214 \times 10^9 - 6{,}0072 \times 10^9$$
+                    </div>
+                  </div>
+                  <div class="ols-result-pill">
+                    <span class="ols-result-tag">Resultado</span>
+                    <span>$b \approx -2{,}89 \times 10^9$ · Raiz: $t_0 = -\dfrac{b}{a} \approx 12{,}65\text{ anos}$ ($1983{,}65$)</span>
+                  </div>
+                </div>
+                <aside class="ols-meaning-card">
+                  <p class="ols-meaning-eyebrow">O que esse resultado significa</p>
+                  <p class="ols-meaning-text">Para alcançar os $16\text{ bi}$ de 2020 com inclinação constante, a reta precisa iniciar em <strong>$-2{,}89$ bilhões</strong> em 1971 ($t = 0$) — valor fisicamente impossível — e só fica positiva em meados de <strong>1983</strong> ($t_0 \approx 12{,}65$).</p>
+                  <span class="ols-meaning-note">Em 1971 (4004) e 1982 (286), o modelo prevê transistores negativos (−2,89 bi e −376,5 mi).</span>
+                </aside>
+              </div>
+
+              <!-- ETAPA 4 -->
+              <div class="ols-panel" id="ols-panel-4" role="tabpanel" data-ols-panel="4">
+                <div class="ols-calc-col">
+                  <div class="ols-step-head">
+                    <span class="ols-step-badge">Etapa 4 de 4</span>
+                    <h3 class="ols-step-title">Qualidade do ajuste ($R^2$) e Projeção 2030 ($t = 59$)</h3>
+                  </div>
+                  <div class="ols-math-box">
+                    $$R^2 = 1 - \frac{SQ_{\text{res}}}{SQ_{\text{tot}}} = 1 - \frac{1{,}1151 \times 10^{20}}{2{,}0432 \times 10^{20}} = 0{,}4542$$
+                    <div class="ols-detail-only">
+                      $$f_L(59) = (2{,}2812 \times 10^8)(59) - 2{,}8858 \times 10^9 \approx 10{,}57\text{ bilhões}$$
+                    </div>
+                  </div>
+                  <div class="ols-result-pill">
+                    <span class="ols-result-tag">Diagnóstico</span>
+                    <span>$R^2 = 0{,}4542$ ($45{,}4\%$) · $f_L(59) \approx 10{,}57\text{ bi}$ em 2030</span>
+                  </div>
+                </div>
+                <aside class="ols-meaning-card">
+                  <p class="ols-meaning-eyebrow">O que esse resultado significa</p>
+                  <p class="ols-meaning-text">A reta explica apenas <strong>$45{,}4\%$</strong> da variação real dos dados e projeta <strong>$10{,}57$ bilhões</strong> para 2030 — <strong>menos</strong> do que o Apple M1 já tinha em 2020 ($16$ bilhões).</p>
+                  <span class="ols-meaning-note">Conclusão da Parte 1: o modelo linear falha na origem e na projeção, motivando o modelo exponencial.</span>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </article>
+        <aside class="notes">
+          [Parte 1 — Pessoa 1] Conduza as 4 etapas clicando nos botões (ou clique em "Todas" para visão panorâmica): (1) Somatórios e médias (n = 6): mostre Σt = 158 (t̄ ≈ 26,33 anos), Σy ≈ 18,73 bi (ȳ ≈ 3,12 bi), Σt² = 5.944 e Σ(t·y) ≈ 900 bi; destaque que o Apple M1 concentra 85,4% de Σy. (2) Coeficiente angular a: aplique os mínimos quadrados chegando a a ≈ 2,28 × 10⁸ (228,12 milhões de transistores/ano) — um salto fixo que distorce os extremos. (3) Intercepto b: com b = ȳ − a·t̄ ≈ −2,89 bilhões em 1971, a reta começa negativa e só cruza zero em t₀ ≈ 12,65 (meados de 1983). (4) R² e 2030: SQ_res / SQ_tot resulta em R² = 0,4542 (explica só 45,4%) e f_L(59) ≈ 10,57 bilhões — menos que o Apple M1 de 2020 (16 bi). Transição: "Com a falha do modelo linear comprovada passo a passo, passo a palavra para a Parte 2, que apresenta o modelo exponencial."
         </aside>
       </section>
 
@@ -2159,10 +2709,89 @@
         });
       }
 
+      function initLinearOlsStepper() {
+        const root = document.getElementById("ols-stepper");
+        const panelsWrap = document.getElementById("ols-panels");
+        const counter = document.getElementById("ols-counter");
+        const progressFill = document.getElementById("ols-progress-fill");
+        const prevBtn = document.getElementById("ols-prev-btn");
+        const nextBtn = document.getElementById("ols-next-btn");
+        if (!root || !panelsWrap) return;
+
+        const chips = Array.from(root.querySelectorAll("[data-ols-step]"));
+        const panels = Array.from(panelsWrap.querySelectorAll("[data-ols-panel]"));
+        const totalSteps = panels.length;
+        let currentMode = "1";
+
+        function setMode(mode) {
+          currentMode = mode === "all" ? "all" : String(Math.max(1, Math.min(totalSteps, Number(mode) || 1)));
+          const isAll = currentMode === "all";
+
+          panelsWrap.classList.toggle("is-all-view", isAll);
+
+          chips.forEach((chip) => {
+            const active = chip.dataset.olsStep === currentMode;
+            chip.classList.toggle("is-active", active);
+            chip.setAttribute("aria-selected", active ? "true" : "false");
+          });
+
+          panels.forEach((panel) => {
+            const active = isAll || panel.dataset.olsPanel === currentMode;
+            panel.classList.toggle("is-active", active);
+          });
+
+          if (counter) {
+            counter.textContent = isAll ? `4/${totalSteps} · Todas` : `Etapa ${currentMode}/${totalSteps}`;
+          }
+
+          if (progressFill) {
+            const pct = isAll ? 100 : (Number(currentMode) / totalSteps) * 100;
+            progressFill.style.width = `${pct}%`;
+          }
+
+          if (prevBtn) {
+            prevBtn.disabled = isAll || Number(currentMode) <= 1;
+          }
+          if (nextBtn) {
+            nextBtn.disabled = isAll || Number(currentMode) >= totalSteps;
+          }
+        }
+
+        chips.forEach((chip) => {
+          chip.addEventListener("click", (event) => {
+            event.stopPropagation();
+            setMode(chip.dataset.olsStep || "1");
+          });
+        });
+
+        prevBtn?.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (currentMode === "all") return;
+          setMode(String(Number(currentMode) - 1));
+        });
+
+        nextBtn?.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (currentMode === "all") return;
+          setMode(String(Number(currentMode) + 1));
+        });
+
+        panels.forEach((panel) => {
+          panel.addEventListener("click", (event) => {
+            if (!panelsWrap.classList.contains("is-all-view")) return;
+            event.stopPropagation();
+            setMode(panel.dataset.olsPanel || "1");
+          });
+        });
+
+        setMode("1");
+      }
+
       prepareBlurText();
       prepareStagger();
       initSpotlightCards();
       initChartInspector();
+      initLinearOlsStepper();
       const procDrawer = initProcessorDrawer();
       const bgController = initParticles();
 
