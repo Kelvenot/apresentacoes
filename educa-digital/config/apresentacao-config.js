@@ -122,5 +122,57 @@ window.EDUCA_PITCH_CONFIG = {
       autor: "Evolução orientada a testes",
       contexto: "Próxima etapa: registrar falas reais do público 60+"
     }
-  ]
+  ],
+
+  // Linha do tempo real baseada no repositório EuclidesDuarte-DEV/educa-digital (523 commits, 163 branches, 159 PRs)
+  linhaDoTempo: {
+    resumo: [
+      { rotulo: "523 commits", tom: "blue" },
+      { rotulo: "163 branches", tom: "blue" },
+      { rotulo: "159 pull requests", tom: "green" },
+      { rotulo: "Set – Dez 2026", tom: "blue" }
+    ],
+    marcos: [
+      {
+        numero: "01",
+        periodo: "Set – Out",
+        versao: "Base & Beta",
+        titulo: "Protótipo inicial",
+        descricao: "Criação do simulador web e das primeiras trilhas práticas (14/set e 19/out).",
+        destaque: false
+      },
+      {
+        numero: "02",
+        periodo: "11–13 Nov",
+        versao: "V111.47 – V111.60",
+        titulo: "IA, Voz e Mobile",
+        descricao: "Modo Livre com IA, LIA com voz Kokoro + Gemma 4 na Cloudflare e apps Android/iOS Swift.",
+        destaque: false
+      },
+      {
+        numero: "03",
+        periodo: "15–21 Nov",
+        versao: "V111.72 – V112.00",
+        titulo: "Design System & Neural",
+        descricao: "Reflow validado em 1.800 testes de tela, 6 trilhas padronizadas e Neural D1 com RAG opt-in.",
+        destaque: false
+      },
+      {
+        numero: "04",
+        periodo: "22–26 Nov",
+        versao: "V112.12 – V112.84",
+        titulo: "Segurança & WCAG 2.2",
+        descricao: "Golpe do falso familiar com foto no WhatsApp, IA com saída fechada e auditoria WCAG 2.2 AA.",
+        destaque: false
+      },
+      {
+        numero: "05",
+        periodo: "27 Nov – 04 Dez",
+        versao: "V112.89 – V112.94",
+        titulo: "Testes & Modo Convidado",
+        descricao: "Rollback seguro após testes de 38 fluxos, 7 desafios no Modo Livre e entrada sem cadastro.",
+        destaque: true
+      }
+    ]
+  }
 };

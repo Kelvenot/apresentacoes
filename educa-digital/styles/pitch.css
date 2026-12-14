@@ -210,6 +210,7 @@ html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving
 html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .demo-card-row,
 html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .quote-card,
 html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .qr-card,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .timeline-card,
 html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .ref-table td,
 html:not(.is-responsive) main.reveal.is-swiping .slides > section .card,
 html:not(.is-responsive) main.reveal.is-swiping .slides > section .news-row,
@@ -217,6 +218,7 @@ html:not(.is-responsive) main.reveal.is-swiping .slides > section .persona-stat-
 html:not(.is-responsive) main.reveal.is-swiping .slides > section .demo-card-row,
 html:not(.is-responsive) main.reveal.is-swiping .slides > section .quote-card,
 html:not(.is-responsive) main.reveal.is-swiping .slides > section .qr-card,
+html:not(.is-responsive) main.reveal.is-swiping .slides > section .timeline-card,
 html:not(.is-responsive) main.reveal.is-swiping .slides > section .ref-table td,
 html:not(.is-responsive) .reveal .slides > section.is-leaving .card,
 html:not(.is-responsive) .reveal .slides > section.is-leaving .news-row,
@@ -224,6 +226,7 @@ html:not(.is-responsive) .reveal .slides > section.is-leaving .persona-stat-box,
 html:not(.is-responsive) .reveal .slides > section.is-leaving .demo-card-row,
 html:not(.is-responsive) .reveal .slides > section.is-leaving .quote-card,
 html:not(.is-responsive) .reveal .slides > section.is-leaving .qr-card,
+html:not(.is-responsive) .reveal .slides > section.is-leaving .timeline-card,
 html:not(.is-responsive) .reveal .slides > section.is-leaving .ref-table td,
 html:not(.is-responsive) .reveal .slides > section.is-transitioning .card,
 html:not(.is-responsive) .reveal .slides > section.is-transitioning .news-row,
@@ -231,6 +234,7 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .persona-sta
 html:not(.is-responsive) .reveal .slides > section.is-transitioning .demo-card-row,
 html:not(.is-responsive) .reveal .slides > section.is-transitioning .quote-card,
 html:not(.is-responsive) .reveal .slides > section.is-transitioning .qr-card,
+html:not(.is-responsive) .reveal .slides > section.is-transitioning .timeline-card,
 html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table td {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -283,6 +287,164 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
   margin: 0 !important;
   object-fit: contain;
   display: block;
+}
+
+/* Slide 1 — Abertura limpa somente com a logo e motion em camadas vetoriais */
+.reveal .slides > section.slide-logo-intro {
+  padding: 0 !important;
+  justify-content: center;
+}
+
+.slide-body--logo-intro {
+  padding: 40px 72px;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.logo-intro-stage {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-intro-stage::before {
+  content: "";
+  position: absolute;
+  width: min(760px, 68vw);
+  height: 300px;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(234, 243, 255, 0.42) 52%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+.reveal .intro-logo-svg {
+  position: relative;
+  z-index: 1;
+  width: min(980px, 70%);
+  max-width: 980px;
+  max-height: 520px !important;
+  height: auto;
+  display: block;
+  margin: 0 !important;
+  overflow: visible;
+  filter: drop-shadow(0 22px 48px rgba(9, 36, 86, 0.14));
+}
+
+.logo-layer {
+  transform-box: fill-box;
+}
+
+html:not(.no-logo-motion) .slide-logo-intro:not(.is-logo-animated) .logo-layer {
+  opacity: 0;
+}
+
+.slide-logo-intro.is-logo-animated .logo-layer--book-outer {
+  transform-origin: 50% 60%;
+  animation: logoBookOuterIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.slide-logo-intro.is-logo-animated .logo-layer--book-inner {
+  transform-origin: 50% 85%;
+  animation: logoBookInnerIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.slide-logo-intro.is-logo-animated .logo-layer--icon-plus {
+  transform-origin: 50% 50%;
+  animation: logoPlusPopIn 0.58s cubic-bezier(0.34, 1.56, 0.64, 1) 0.42s both;
+}
+
+.slide-logo-intro.is-logo-animated .logo-layer--word-educa {
+  transform-origin: 0% 50%;
+  animation: logoWordReveal 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.60s both;
+}
+
+.slide-logo-intro.is-logo-animated .logo-layer--word-plus {
+  transform-origin: 50% 50%;
+  animation: logoPlusPopIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 0.86s both;
+}
+
+.slide-logo-intro.is-logo-animated .logo-layer--word-digital {
+  transform-origin: 50% 0%;
+  animation: logoDigitalIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.98s both;
+}
+
+@keyframes logoBookOuterIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes logoBookInnerIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scaleX(0.94) scaleY(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes logoPlusPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-18deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes logoWordReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translate3d(-28px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+@keyframes logoDigitalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.no-logo-motion .slide-logo-intro .logo-layer,
+.reveal.overview .slide-logo-intro .logo-layer {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
 }
 
 /* Área útil central com margens equilibradas */
@@ -994,7 +1156,141 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
   margin-top: 0;
 }
 
-/* Linha leve de pílulas com ícones (Slide 13) */
+/* Linha do tempo do projeto (Slide 13) */
+.slide-body--timeline {
+  gap: 24px;
+}
+
+.timeline-head {
+  gap: 8px;
+}
+
+.timeline-sub {
+  font-size: 22px !important;
+  font-weight: 600;
+  color: var(--ink-secondary) !important;
+  line-height: 1.35 !important;
+}
+
+.reveal ol.timeline-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.reveal ol.timeline-track::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 9%;
+  right: 9%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--blue-bright) 58%, var(--green) 100%);
+  opacity: 0.35;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.timeline-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+}
+
+.timeline-node {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(11, 94, 215, 0.22);
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.timeline-item--highlight .timeline-node {
+  background: var(--green);
+  box-shadow: 0 8px 20px rgba(7, 122, 66, 0.24);
+}
+
+.timeline-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 20px 22px;
+  border-radius: 22px;
+  min-width: 0;
+}
+
+.timeline-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.timeline-date {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surface-blue);
+  color: #073c8c;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.timeline-item--highlight .timeline-date {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(7, 122, 66, 0.22);
+  color: #044d2a;
+}
+
+.timeline-ver {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.timeline-card h3 {
+  font-size: 21px;
+  line-height: 1.22;
+  margin-top: 2px;
+}
+
+.timeline-card p {
+  font-size: 17.5px !important;
+  line-height: 1.38 !important;
+  margin-top: 2px !important;
+}
+
+.timeline-metrics {
+  gap: 12px;
+}
+
+/* Linha leve de pílulas com ícones (Slide 14) */
 .pill-strip {
   display: flex;
   flex-wrap: wrap;
@@ -1366,8 +1662,13 @@ html.is-responsive .reveal .slides > section {
   justify-content: flex-start;
 }
 
-html.is-responsive .reveal .slides > section:first-child {
+html.is-responsive .reveal .slides > section:first-child,
+html.is-responsive .reveal .slides > section:nth-child(2) {
   padding-top: calc(20px + env(safe-area-inset-top, 0px)) !important;
+}
+
+html.is-responsive .reveal .slides > section.slide-logo-intro {
+  padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
 html.is-responsive .reveal .slides > section:not(.present) {
@@ -1381,6 +1682,7 @@ html.is-responsive .persona-stat-box,
 html.is-responsive .demo-card-row,
 html.is-responsive .quote-card,
 html.is-responsive .qr-card,
+html.is-responsive .timeline-card,
 html.is-responsive .ref-table td {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -1390,6 +1692,7 @@ html.is-responsive .card:not(.card--blue):not(.card--green),
 html.is-responsive .demo-card-row,
 html.is-responsive .quote-card,
 html.is-responsive .qr-card,
+html.is-responsive .timeline-card:not(.card--green),
 html.is-responsive .ref-table td {
   background: rgba(255, 255, 255, 0.95);
 }
@@ -1403,6 +1706,20 @@ html.is-responsive .slide-body {
   padding: 20px clamp(16px, 4.5vw, 40px) 24px;
   gap: clamp(18px, 3vw, 26px);
   overflow: visible;
+}
+
+html.is-responsive .slide-body--logo-intro {
+  padding: 24px clamp(20px, 6vw, 48px);
+}
+
+html.is-responsive .logo-intro-stage::before {
+  width: min(460px, 86vw);
+  height: 180px;
+}
+
+html.is-responsive .reveal .intro-logo-svg {
+  width: min(86vw, 460px);
+  max-height: 46dvh !important;
 }
 
 html.is-responsive .slide-body--top {
@@ -1517,6 +1834,48 @@ html.is-responsive .reveal .cover-logo {
   height: clamp(60px, 14vw, 94px);
   max-height: 94px !important;
   margin: 0 0 2px -2px !important;
+}
+
+html.is-responsive .timeline-sub {
+  font-size: clamp(16px, 3.1vw, 19px) !important;
+}
+
+html.is-responsive .reveal ol.timeline-track {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+html.is-responsive .reveal ol.timeline-track::before {
+  display: none;
+}
+
+html.is-responsive .timeline-item {
+  gap: 10px;
+}
+
+html.is-responsive .timeline-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+html.is-responsive .timeline-node {
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  border-width: 3px;
+  font-size: 15px;
+}
+
+html.is-responsive .timeline-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+}
+
+html.is-responsive .timeline-card h3 {
+  font-size: clamp(18px, 3.5vw, 21px);
+}
+
+html.is-responsive .timeline-card p {
+  font-size: clamp(15px, 2.9vw, 17.5px) !important;
 }
 
 html.is-responsive .split-copy {
@@ -1892,6 +2251,33 @@ html.is-responsive .reveal table.ref-table td:last-child {
     grid-column: auto;
   }
 
+  html.is-responsive .reveal ol.timeline-track {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  html.is-responsive .reveal ol.timeline-track::before {
+    display: block;
+    top: 18px;
+    bottom: 18px;
+    left: 17px;
+    right: auto;
+    width: 3px;
+    height: auto;
+    background: linear-gradient(180deg, var(--blue) 0%, var(--blue-bright) 58%, var(--green) 100%);
+  }
+
+  html.is-responsive .timeline-item {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  html.is-responsive .timeline-item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
   html.is-responsive .reveal table.ref-table,
   html.is-responsive .reveal table.ref-table tbody {
     display: block;
@@ -1977,8 +2363,15 @@ html.is-responsive .reveal table.ref-table td:last-child {
     padding: calc(52px + env(safe-area-inset-top, 0px)) 0 calc(56px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
-  html.is-responsive .reveal .slides > section:first-child {
+  html.is-responsive .reveal .slides > section:first-child,
+  html.is-responsive .reveal .slides > section:nth-child(2) {
     padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  html.is-responsive .reveal .intro-logo-svg {
+    max-height: 54dvh !important;
+    width: auto;
+    max-width: min(76vw, 520px);
   }
 
   html.is-responsive .slide-body {
@@ -2036,6 +2429,13 @@ html.is-responsive .reveal table.ref-table td:last-child {
     transition: none !important;
   }
 
+  .slide-logo-intro .logo-layer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
   #dynamicBg.grainient-fallback {
     animation: none !important;
     transition: none !important;
@@ -2055,6 +2455,12 @@ html.is-responsive .reveal table.ref-table td:last-child {
     visibility: visible !important;
     opacity: 1 !important;
   }
+  .slide-logo-intro .logo-layer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
   .card,
   .news-row,
   .persona-photo-shell,
@@ -2063,6 +2469,7 @@ html.is-responsive .reveal table.ref-table td:last-child {
   .demo-card-row,
   .quote-card,
   .qr-card,
+  .timeline-card,
   .ref-table td {
     background: #ffffff !important;
     backdrop-filter: none !important;
