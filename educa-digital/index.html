@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" />
-  <link rel="stylesheet" href="styles/pitch.css?v=26" />
+  <link rel="stylesheet" href="styles/pitch.css?v=27" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
@@ -1174,8 +1174,8 @@
 
         void toSlide.offsetWidth;
 
-        const enterDurationMs = 340;
-        const exitDurationMs = 440;
+        const enterDurationMs = 780;
+        const exitDurationMs = 920;
         committingSwipe = true;
         Reveal.slide(targetIdx);
         committingSwipe = false;
@@ -1197,8 +1197,8 @@
         toSlide.style.transform = "";
         toSlide.style.opacity = "";
 
-        scheduleSlideCleanup(fromSlide, exitDurationMs + 90);
-        scheduleSlideCleanup(toSlide, enterDurationMs + 90);
+        scheduleSlideCleanup(fromSlide, exitDurationMs + 120);
+        scheduleSlideCleanup(toSlide, enterDurationMs + 120);
       }
 
       if (prevBtn) prevBtn.addEventListener("click", () => animateToSlide((Reveal.getIndices?.().h ?? 0) - 1));

@@ -36,7 +36,7 @@
 
   /* Transição contínua estilo swipe mobile */
   --slide-stride: 100%;
-  --swipe-duration: 0.42s;
+  --swipe-duration: 0.78s;
   --swipe-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Reveal.js v5 */
@@ -141,13 +141,13 @@ main.reveal:not(.overview) .slides > section.is-transitioning,
 main.reveal:not(.overview) .slides > section.is-swipe-active,
 main.reveal:not(.overview) .slides > section.is-swipe-neighbor {
   transition:
-    transform var(--swipe-duration, 0.34s) var(--swipe-ease, cubic-bezier(0.22, 1, 0.36, 1)),
-    opacity 0.24s ease-out !important;
+    transform var(--swipe-duration, 0.78s) var(--swipe-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 0.55s ease-out !important;
 }
 
 main.reveal:not(.overview) .slides > section.is-leaving {
   z-index: 2;
-  transition: transform var(--swipe-exit-duration, 0.44s) var(--swipe-ease, cubic-bezier(0.22, 1, 0.36, 1)) !important;
+  transition: transform var(--swipe-exit-duration, 0.92s) var(--swipe-ease, cubic-bezier(0.22, 1, 0.36, 1)) !important;
 }
 
 main.reveal:not(.overview) .slides > section.is-transitioning {
