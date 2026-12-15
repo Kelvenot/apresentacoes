@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" />
-  <link rel="stylesheet" href="styles/pitch.css?v=27" />
+  <link rel="stylesheet" href="styles/pitch.css?v=28" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
@@ -1148,8 +1148,8 @@
         syncSlideStride();
         const dir = targetIdx > currentIdx ? 1 : -1;
         const startOffset = dir > 0
-          ? "translate3d(calc(var(--slide-stride, 100%) * 0.58), 0, 0)"
-          : "translate3d(calc(var(--slide-stride, 100%) * -0.58), 0, 0)";
+          ? "translate3d(var(--slide-stride, 100%), 0, 0)"
+          : "translate3d(calc(var(--slide-stride, 100%) * -1), 0, 0)";
 
         clearAllOtherLeavingSlides(null);
         clearLeavingState(fromSlide);
@@ -1170,12 +1170,10 @@
         toSlide.classList.add("is-swipe-neighbor");
         fromSlide.style.transform = "translate3d(0px, 0, 0)";
         toSlide.style.transform = startOffset;
-        toSlide.style.opacity = "0.2";
 
         void toSlide.offsetWidth;
 
-        const enterDurationMs = 780;
-        const exitDurationMs = 920;
+        const durationMs = 760;
         committingSwipe = true;
         Reveal.slide(targetIdx);
         committingSwipe = false;
@@ -1190,15 +1188,14 @@
         toSlide.classList.add("is-transitioning");
         delete toSlide.dataset.swipeUnhid;
 
-        fromSlide.style.setProperty("--swipe-exit-duration", `${exitDurationMs}ms`);
-        toSlide.style.setProperty("--swipe-duration", `${enterDurationMs}ms`);
+        fromSlide.style.setProperty("--swipe-duration", `${durationMs}ms`);
+        toSlide.style.setProperty("--swipe-duration", `${durationMs}ms`);
         revealEl.classList.remove("is-swiping");
         fromSlide.style.transform = "";
         toSlide.style.transform = "";
-        toSlide.style.opacity = "";
 
-        scheduleSlideCleanup(fromSlide, exitDurationMs + 120);
-        scheduleSlideCleanup(toSlide, enterDurationMs + 120);
+        scheduleSlideCleanup(fromSlide, durationMs + 120);
+        scheduleSlideCleanup(toSlide, durationMs + 120);
       }
 
       if (prevBtn) prevBtn.addEventListener("click", () => animateToSlide((Reveal.getIndices?.().h ?? 0) - 1));
