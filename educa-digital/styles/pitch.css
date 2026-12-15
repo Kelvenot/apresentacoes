@@ -262,6 +262,73 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
   transform: translate3d(0, -8px, 0);
 }
 
+/* Botão discreto de tela cheia no canto superior esquerdo */
+.fullscreen-btn {
+  position: fixed;
+  top: clamp(18px, 2.4vh, 26px);
+  left: clamp(20px, 3.2vw, 48px);
+  z-index: 45;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(9, 36, 86, 0.12);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(9, 36, 86, 0.08);
+  opacity: 0.78;
+  transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+
+.fullscreen-btn:hover {
+  opacity: 1;
+  background: #ffffff;
+  border-color: rgba(11, 94, 215, 0.36);
+  color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.fullscreen-btn:active {
+  transform: translateY(0);
+}
+
+.fullscreen-btn:focus-visible {
+  opacity: 1;
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.fullscreen-btn[hidden] {
+  display: none !important;
+}
+
+.fullscreen-btn-icon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+.fullscreen-btn-icon--exit {
+  display: none;
+}
+
+.fullscreen-btn.is-fullscreen .fullscreen-btn-icon--enter {
+  display: none;
+}
+
+.fullscreen-btn.is-fullscreen .fullscreen-btn-icon--exit {
+  display: block;
+}
+
 .reveal .cover-logo {
   height: 112px;
   max-height: 112px !important;
@@ -2418,7 +2485,8 @@ html.is-responsive .reveal table.ref-table td:last-child {
 @media (prefers-reduced-motion: reduce) {
   .reveal .slides > section,
   main.reveal:not(.overview) .slides > section,
-  .fixed-logo {
+  .fixed-logo,
+  .fullscreen-btn {
     transition: none !important;
   }
 
@@ -2435,13 +2503,43 @@ html.is-responsive .reveal table.ref-table td:last-child {
   }
 }
 
+html.is-responsive .fullscreen-btn {
+  top: calc(13px + env(safe-area-inset-top, 0px));
+  left: clamp(14px, 4vw, 28px);
+  height: 38px;
+  padding: 0 12px;
+  opacity: 0.94;
+}
+
+@media (max-width: 560px) {
+  html.is-responsive .fullscreen-btn {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  html.is-responsive .fullscreen-btn-label {
+    display: none;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  html.is-responsive .fullscreen-btn {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+}
+
 @media print {
   * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
   .mobile-nav,
-  html.is-responsive .mobile-nav {
+  html.is-responsive .mobile-nav,
+  .fullscreen-btn {
     display: none !important;
   }
   main.reveal:not(.overview) .slides > section {

@@ -22,6 +22,22 @@
   <div class="fixed-logo fixed-logo--hidden" id="fixedLogo">
     <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" decoding="async" />
   </div>
+  <button
+    type="button"
+    class="fullscreen-btn"
+    id="fullscreenBtn"
+    aria-label="Colocar em tela cheia"
+    aria-pressed="false"
+    title="Tela cheia (F)"
+  >
+    <svg class="fullscreen-btn-icon fullscreen-btn-icon--enter" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <svg class="fullscreen-btn-icon fullscreen-btn-icon--exit" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="fullscreen-btn-label" id="fullscreenBtnLabel">Tela cheia</span>
+  </button>
   <div id="dynamicBg" aria-hidden="true"></div>
   <main class="reveal">
     <div class="slides">
@@ -1730,6 +1746,58 @@
           scheduleSlideCleanup(ev.previousSlide, 520);
         }
       });
+
+      (function bindFullscreenButton() {
+        const fsBtn = document.getElementById("fullscreenBtn");
+        const fsLabel = document.getElementById("fullscreenBtnLabel");
+        if (!fsBtn) return;
+
+        const rootEl = document.documentElement;
+        const canFullscreen = Boolean(
+          (document.fullscreenEnabled ?? document.webkitFullscreenEnabled ?? true) &&
+            (rootEl.requestFullscreen || rootEl.webkitRequestFullscreen)
+        );
+
+        if (!canFullscreen) {
+          fsBtn.hidden = true;
+          return;
+        }
+
+        function getFullscreenElement() {
+          return document.fullscreenElement || document.webkitFullscreenElement || null;
+        }
+
+        function syncFullscreenState() {
+          const isFs = Boolean(getFullscreenElement());
+          fsBtn.classList.toggle("is-fullscreen", isFs);
+          fsBtn.setAttribute("aria-pressed", String(isFs));
+          const label = isFs ? "Sair da tela cheia" : "Colocar em tela cheia";
+          fsBtn.setAttribute("aria-label", label);
+          fsBtn.setAttribute("title", isFs ? "Sair da tela cheia (F)" : "Tela cheia (F)");
+          if (fsLabel) {
+            fsLabel.textContent = isFs ? "Sair" : "Tela cheia";
+          }
+          scheduleSync();
+        }
+
+        fsBtn.addEventListener("click", () => {
+          if (getFullscreenElement()) {
+            const exitFn = document.exitFullscreen || document.webkitExitFullscreen;
+            if (typeof exitFn === "function") {
+              Promise.resolve(exitFn.call(document)).catch(() => {});
+            }
+          } else {
+            const reqFn = rootEl.requestFullscreen || rootEl.webkitRequestFullscreen;
+            if (typeof reqFn === "function") {
+              Promise.resolve(reqFn.call(rootEl)).catch(() => {});
+            }
+          }
+        });
+
+        document.addEventListener("fullscreenchange", syncFullscreenState);
+        document.addEventListener("webkitfullscreenchange", syncFullscreenState);
+        syncFullscreenState();
+      })();
     })();
   </script>
 </body>
