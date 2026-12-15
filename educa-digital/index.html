@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" />
-  <link rel="stylesheet" href="styles/pitch.css?v=25" />
+  <link rel="stylesheet" href="styles/pitch.css?v=26" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
@@ -849,7 +849,7 @@
     Reveal.initialize({
       width: 1600,
       height: 900,
-      margin: 0.015,
+      margin: 0,
       minScale: 0.2,
       maxScale: 2.0,
       center: false,
@@ -863,6 +863,7 @@
       controlsLayout: "edges",
       progress: true,
       autoSlide: 0,
+      autoAnimate: false,
       transition: "slide",
       transitionSpeed: "fast",
       viewDistance: 2,
@@ -982,15 +983,14 @@
         }
         slide.classList.remove("is-leaving", "is-transitioning", "is-swipe-active", "is-swipe-neighbor");
         slide.style.removeProperty("--swipe-duration");
+        slide.style.removeProperty("--swipe-exit-duration");
         slide.style.transform = "";
+        slide.style.opacity = "";
         if (slide.dataset.swipeUnhid === "1") {
           if (!slide.classList.contains("present")) {
             slide.setAttribute("hidden", "");
           }
           delete slide.dataset.swipeUnhid;
-        }
-        if (leavingCleanupMap.size === 0) {
-          grainientCtrl?.setPaused?.(false);
         }
       }
 
@@ -1025,14 +1025,13 @@
           }
           slide.classList.remove("is-leaving", "is-transitioning", "is-swipe-active", "is-swipe-neighbor");
           slide.style.removeProperty("--swipe-duration");
+          slide.style.removeProperty("--swipe-exit-duration");
+          slide.style.opacity = "";
           if (slide.dataset.swipeUnhid === "1") {
             if (!slide.classList.contains("present")) {
               slide.setAttribute("hidden", "");
             }
             delete slide.dataset.swipeUnhid;
-          }
-          if (leavingCleanupMap.size === 0) {
-            grainientCtrl?.setPaused?.(false);
           }
         };
         if (prefersReducedMotion()) {
@@ -1149,8 +1148,8 @@
         syncSlideStride();
         const dir = targetIdx > currentIdx ? 1 : -1;
         const startOffset = dir > 0
-          ? "translate3d(var(--slide-stride, 100%), 0, 0)"
-          : "translate3d(calc(var(--slide-stride, 100%) * -1), 0, 0)";
+          ? "translate3d(calc(var(--slide-stride, 100%) * 0.58), 0, 0)"
+          : "translate3d(calc(var(--slide-stride, 100%) * -0.58), 0, 0)";
 
         clearAllOtherLeavingSlides(null);
         clearLeavingState(fromSlide);
@@ -1162,16 +1161,21 @@
         }
         if (currentResponsive) toSlide.scrollTop = 0;
 
+        // Atualiza o fundo imediatamente antes do próximo slide chegar na tela
+        grainientCtrl?.setPaused?.(false);
+        grainientCtrl?.setSlide?.(targetIdx);
+
         revealEl.classList.add("is-swiping");
         fromSlide.classList.add("is-swipe-active");
         toSlide.classList.add("is-swipe-neighbor");
         fromSlide.style.transform = "translate3d(0px, 0, 0)";
         toSlide.style.transform = startOffset;
+        toSlide.style.opacity = "0.2";
 
         void toSlide.offsetWidth;
 
-        const durationMs = 420;
-        grainientCtrl?.setPaused?.(true);
+        const enterDurationMs = 340;
+        const exitDurationMs = 440;
         committingSwipe = true;
         Reveal.slide(targetIdx);
         committingSwipe = false;
@@ -1186,14 +1190,15 @@
         toSlide.classList.add("is-transitioning");
         delete toSlide.dataset.swipeUnhid;
 
-        fromSlide.style.setProperty("--swipe-duration", `${durationMs}ms`);
-        toSlide.style.setProperty("--swipe-duration", `${durationMs}ms`);
+        fromSlide.style.setProperty("--swipe-exit-duration", `${exitDurationMs}ms`);
+        toSlide.style.setProperty("--swipe-duration", `${enterDurationMs}ms`);
         revealEl.classList.remove("is-swiping");
         fromSlide.style.transform = "";
         toSlide.style.transform = "";
+        toSlide.style.opacity = "";
 
-        scheduleSlideCleanup(fromSlide, durationMs + 90);
-        scheduleSlideCleanup(toSlide, durationMs + 90);
+        scheduleSlideCleanup(fromSlide, exitDurationMs + 90);
+        scheduleSlideCleanup(toSlide, enterDurationMs + 90);
       }
 
       if (prevBtn) prevBtn.addEventListener("click", () => animateToSlide((Reveal.getIndices?.().h ?? 0) - 1));
@@ -1471,7 +1476,7 @@
               Math.max(190, Math.min(400, rem * 420 - Math.abs(vSlide) * 70))
             );
 
-            grainientCtrl?.setPaused?.(true);
+            grainientCtrl?.setPaused?.(false);
             committingSwipe = true;
             Reveal.slide(targetIdx);
             committingSwipe = false;

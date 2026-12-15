@@ -219,10 +219,14 @@
         }
         targetAngle = angleForIndex(idx);
         targetShift = shiftForIndex(idx);
-        if (reducedMotion && typeof controller._renderNow === "function") {
+        if (reducedMotion) {
           currentAngle = targetAngle;
           currentShift = targetShift;
-          controller._renderNow();
+          if (typeof controller._renderNow === "function") controller._renderNow();
+          return;
+        }
+        if (typeof controller._ensureAnimating === "function") {
+          controller._ensureAnimating();
         }
       },
       setProgress: function (floatIndex) {
@@ -234,9 +238,9 @@
         dragging = true;
         targetAngle = angleForIndex(p);
         targetShift = shiftForIndex(p);
-        if (reducedMotion && typeof controller._renderNow === "function") {
-          currentAngle = targetAngle;
-          currentShift = targetShift;
+        currentAngle = targetAngle;
+        currentShift = targetShift;
+        if (typeof controller._renderNow === "function") {
           controller._renderNow();
         }
       },
@@ -250,8 +254,9 @@
             rafId = 0;
           }
         } else if (!reducedMotion && !document.hidden && !destroyed) {
-          lastTime = performance.now();
-          if (!rafId) rafId = requestAnimationFrame(render);
+          if (typeof controller._ensureAnimating === "function") {
+            controller._ensureAnimating();
+          }
         }
       }
     };
@@ -363,21 +368,38 @@
       }
     }
 
+    function drawFrame() {
+      gl.uniform1f(loc.time, currentShift * 0.45);
+      gl.uniform1f(loc.angle, currentAngle);
+      gl.uniform1f(loc.shift, currentShift);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+
+    function needsAnimation() {
+      return (
+        Math.abs(targetAngle - currentAngle) > 0.03 ||
+        Math.abs(targetShift - currentShift) > 0.002
+      );
+    }
+
     function render(now) {
       if (destroyed) return;
       rafId = 0;
-      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      const dt = Math.min(Math.max((now - lastTime) * 0.001, 0.001), 0.05);
       lastTime = now;
-      const elapsed = reducedMotion ? 0.0 : (now - startTime) * 0.001;
-      const damp = dragging ? 14.0 : 5.5;
+      const damp = 24.0;
       const smooth = 1.0 - Math.exp(-dt * damp);
       currentAngle += (targetAngle - currentAngle) * smooth;
       currentShift += (targetShift - currentShift) * smooth;
 
-      gl.uniform1f(loc.time, elapsed);
-      gl.uniform1f(loc.angle, currentAngle);
-      gl.uniform1f(loc.shift, currentShift);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      if (!needsAnimation()) {
+        currentAngle = targetAngle;
+        currentShift = targetShift;
+        drawFrame();
+        return;
+      }
+
+      drawFrame();
 
       if (!paused && !reducedMotion && !document.hidden && !destroyed) {
         rafId = requestAnimationFrame(render);
@@ -385,21 +407,28 @@
     }
 
     controller._renderNow = function () {
-      render(performance.now());
+      if (destroyed) return;
+      drawFrame();
     };
 
-    function start() {
-      if (destroyed) return;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(render);
-    }
+    controller._ensureAnimating = function () {
+      if (destroyed || paused || document.hidden) return;
+      if (reducedMotion || !needsAnimation()) {
+        currentAngle = targetAngle;
+        currentShift = targetShift;
+        drawFrame();
+        return;
+      }
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(render);
+      }
+    };
 
     function onViewportChange() {
       if (destroyed) return;
       resize();
-      if (reducedMotion) {
-        render(performance.now());
-      }
+      drawFrame();
     }
 
     global.addEventListener("resize", onViewportChange, { passive: true });
@@ -412,11 +441,13 @@
       resizeObserver.observe(container);
     }
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && !reducedMotion && !destroyed) start();
+      if (!document.hidden && !destroyed) {
+        controller._ensureAnimating();
+      }
     });
 
     resize();
-    start();
+    drawFrame();
 
     return controller;
   }
