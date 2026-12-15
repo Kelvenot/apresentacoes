@@ -6,20 +6,26 @@ window.EDUCA_FONTES = {
   referencias: [
     {
       categoria: "Pesquisa",
-      orgao: "CETIC.br / NIC.br — TIC Domicílios 2024",
-      titulo: "80% dos usuários de internet 60+ acessam exclusivamente pelo celular.",
-      url: "cetic.br"
+      orgao: "IBGE — PNAD Contínua TIC 2024 (UOL / Estadão, 2025)",
+      titulo: "78,1% das pessoas 60+ têm celular próprio (66,6% em 2019); 69,8% usam a internet.",
+      url: "economia.uol.com.br"
     },
     {
       categoria: "Pesquisa",
-      orgao: "Serasa, Silverguard e Opinion Box (2025)",
-      titulo: "4 em cada 10 entrevistados 60+ relataram já ter sido vítimas de golpes financeiros.",
-      url: "serasa.com.br"
+      orgao: "Fundação Seade — Seade SP TIC (Agência SP, 2026)",
+      titulo: "82% das pessoas 60+ em SP já sofreram tentativas de golpes virtuais.",
+      url: "agenciasp.sp.gov.br"
     },
     {
       categoria: "Pesquisa",
-      orgao: "Silverguard / SOS Golpe (2023–2024) · BCB (2024)",
-      titulo: "42% dos golpes com Pix pelo WhatsApp e 19% por telefone (2023); 71,7% em apps de mensagens (2024).",
+      orgao: "EPE/Unifesp — Frontiers in Public Health (2026)",
+      titulo: "Registros policiais de fraudes digitais contra 60+ cresceram quase 21x entre 2019 e 2024.",
+      url: "dci.unifesp.br"
+    },
+    {
+      categoria: "Pesquisa",
+      orgao: "Silverguard / SOS Golpe (2023)",
+      titulo: "42% dos golpes com Pix em 60+ ocorreram pelo WhatsApp e 19% por telefone.",
       url: "silverguard.com.br"
     },
     {
