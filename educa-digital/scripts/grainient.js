@@ -115,19 +115,19 @@
         fbm(rp * 1.85 + q * (1.6 + u_silk * 2.2) + vec2(-t * 0.25, -t * 0.4))
       );
 
-      // Silk ribbon fold
+      // Silk ribbon fold — balanced so every slide stays richly colored
       float silkWave = sin(rp.x * 2.4 + rp.y * 1.6 + r.x * 3.2 + t) * 0.5 + 0.5;
-      float baseGrad = clamp(rp.x * 0.55 + rp.y * 0.35 + 0.52, 0.0, 1.0);
+      float baseGrad = clamp(rp.x * 0.42 + rp.y * 0.26 + 0.62, 0.08, 1.0);
       float mixField = clamp(
-        baseGrad + (q.x * 0.28 + r.y * 0.24) * (0.65 + u_silk) + (silkWave - 0.5) * u_silk * 0.42,
-        0.0,
+        baseGrad + (q.x * 0.30 + r.y * 0.26) * (0.72 + u_silk) + (silkWave - 0.5) * u_silk * 0.45,
+        0.08,
         1.0
       );
 
       vec3 col = palette5(mixField);
 
       // Subtle silky specular highlight
-      float sheen = smoothstep(0.55, 0.98, silkWave) * u_silk * 0.14;
+      float sheen = smoothstep(0.62, 0.98, silkWave) * u_silk * 0.10;
       col = mix(col, vec3(1.0), sheen);
 
       // Fine organic film grain (gentle on light backgrounds)
