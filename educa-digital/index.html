@@ -15,9 +15,19 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" />
-  <link rel="stylesheet" href="styles/pitch.css?v=29" />
+  <link rel="stylesheet" href="styles/pitch.css?v=30" />
 </head>
 <body>
+  <svg class="svg-filters" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <filter id="qrKnockoutWhite" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.334 -0.334 -0.334 1 0"
+        />
+      </filter>
+    </defs>
+  </svg>
   <div class="fixed-topbar" aria-hidden="true"></div>
   <div class="fixed-logo fixed-logo--hidden" id="fixedLogo">
     <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" decoding="async" />
@@ -88,7 +98,7 @@
         </div>
 
         <aside class="notes">
-          [Slide 1 — Abertura Visual] Tela limpa com a logo animada do Educa+ Digital antes de iniciar a fala da capa.
+          [Slide 1 — Abertura Visual] Tela limpa aguardando o primeiro avanço lateral (seta direita, clique ou swipe) para revelar a logo animada do Educa+ Digital; o segundo avanço passa para o Slide 2.
         </aside>
       </section>
 
@@ -134,7 +144,7 @@
           <span>03 / 16</span>
         </footer>
         <aside class="notes">
-          [Slide 3 — Mariana] O golpe começa no celular. O aprendizado também. Apresente as manchetes reais (referências completas no Slide 16) e introduza Dona Maria (68) e Seu Joaquim (71).
+          [Slide 3 — Mariana] O golpe começa no celular. O aprendizado também. Apresente as manchetes reais de Mato Grosso (Sorriso, Cuiabá e Várzea Grande — g1 MT e MPMT/Gaeco-MT; referências completas no Slide 16) e introduza Dona Maria (68) e Seu Joaquim (71).
         </aside>
       </section>
 
@@ -214,15 +224,15 @@
             </article>
             <article class="card kpi-card">
               <span class="kpi-num kpi-num--sm">82%</span>
-              <h3 class="accent-green">Alvos de golpes em SP</h3>
-              <p class="kpi-label">No estado de São Paulo, 82% dos 60+ já sofreram tentativas (14.450 entrevistados).</p>
+              <h3 class="accent-green">Alvos de golpes (60+)</h3>
+              <p class="kpi-label">Em pesquisa em SP, 82% dos 60+ já sofreram tentativas (14.450 entrevistados).</p>
               <span class="kpi-source">Fundação Seade / Agência SP, 2026</span>
             </article>
             <article class="card card--blue kpi-card">
-              <span class="kpi-num kpi-num--sm">~21x</span>
-              <h3 class="accent-blue">Mais fraudes no Ceará</h3>
-              <p class="kpi-label">No Ceará, foram 184 registros em 2019 e 3.818 em 2024.</p>
-              <span class="kpi-source">EPE/Unifesp · Frontiers, 2026</span>
+              <span class="kpi-num kpi-num--sm">23,1 mil</span>
+              <h3 class="accent-blue">Golpes digitais em MT</h3>
+              <p class="kpi-label">Em Mato Grosso, foram 23.120 fraudes eletrônicas em 2025 — 4ª maior taxa do país.</p>
+              <span class="kpi-source">20º Anuário FBSP / Sesp-MT, 2026</span>
             </article>
           </div>
 
@@ -238,7 +248,7 @@
           <span>07 / 16</span>
         </footer>
         <aside class="notes">
-          [Slide 7 — Kelven Otávio] Mostre que os idosos são um público emergente e cada vez mais presente na tecnologia, e que o crescimento da população 60+ exige atenção redobrada da sociedade para garantir inclusão e segurança digital.
+          [Slide 7 — Kelven Otávio] Mostre que os idosos são um público emergente (24,5 mi conectados no Brasil, 69,8% dos 60+ no país e 91,2% da população de 10+ anos em MT segundo o IBGE PNAD Contínua TIC) e destaque o recorte de Mato Grosso: 23.120 estelionatos eletrônicos em 2025 — 4ª maior taxa do país (593,8 por 100 mil hab., mais que o dobro da média nacional de 246,2), totalizando 35.926 estelionatos em 2025 e 30.127 de jan–out/2026 (~99/dia, Sesp-MT). Observação para a banca: nem a Sesp-MT nem o Anuário FBSP divulgam percentual isolado só para 60+ em MT; por isso o recorte estadual complementa os dados específicos 60+ do IBGE e da Fundação Seade.
         </aside>
       </section>
 
@@ -687,14 +697,15 @@
       const cfg = window.EDUCA_PITCH_CONFIG || {};
 
       function getNewsIcon(veiculo) {
-        const key = String(veiculo || "").toLowerCase();
+        const raw = String(veiculo || "").trim();
+        const key = raw.toLowerCase();
         if (key.includes("g1")) {
           return `<img class="news-logo" src="assets/icones/g1.svg" alt="g1" decoding="async" />`;
         }
         if (key.includes("cnn")) {
           return `<img class="news-logo news-logo--cnn" src="assets/icones/cnn-brasil.svg?v=2" alt="CNN Brasil" decoding="async" />`;
         }
-        return "";
+        return raw ? `<span class="news-source-badge">${raw}</span>` : "";
       }
 
       const manchetesEl = document.getElementById("manchetesStack");
@@ -933,6 +944,8 @@
         return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
       }
 
+      let introLogoPlayed = isPrintPdf || prefersReducedMotion();
+
       function syncSlideFooters() {
         const total = slideSections.length;
         const pad = (n) => String(n).padStart(2, "0");
@@ -953,6 +966,35 @@
         introSlide.classList.remove("is-logo-animated");
         void introSlide.offsetWidth;
         introSlide.classList.add("is-logo-animated");
+      }
+
+      function canTriggerIntroLogo() {
+        return Boolean(
+          introSlide &&
+            !introLogoPlayed &&
+            !isPrintPdf &&
+            !prefersReducedMotion() &&
+            !revealEl?.classList.contains("overview") &&
+            (Reveal.getIndices?.().h ?? 0) === 0
+        );
+      }
+
+      function triggerIntroLogoMotion() {
+        introLogoPlayed = true;
+        replayIntroLogoMotion();
+        syncMobileNav(0);
+      }
+
+      function resetIntroLogoMotion() {
+        if (!introSlide) return;
+        if (isPrintPdf || prefersReducedMotion()) {
+          introLogoPlayed = true;
+          document.documentElement.classList.add("no-logo-motion");
+          return;
+        }
+        introLogoPlayed = false;
+        introSlide.classList.remove("is-logo-animated");
+        syncMobileNav(Reveal.getIndices?.().h ?? 0);
       }
 
       function syncLogo(indexh) {
@@ -1094,7 +1136,9 @@
         if (counterEl) {
           counterEl.textContent = `${pad(idx + 1)} / ${pad(total)}`;
         }
-        if (prevBtn) prevBtn.disabled = idx <= 0;
+        if (prevBtn) {
+          prevBtn.disabled = idx <= 0 && !(idx === 0 && introLogoPlayed && !isPrintPdf && !prefersReducedMotion());
+        }
         if (nextBtn) nextBtn.disabled = idx >= total - 1;
       }
 
@@ -1152,6 +1196,14 @@
         }
         const total = slideSections.length;
         const currentIdx = Reveal.getIndices?.().h ?? 0;
+        if (currentIdx === 0 && targetIdx > 0 && canTriggerIntroLogo()) {
+          triggerIntroLogoMotion();
+          return;
+        }
+        if (currentIdx === 0 && targetIdx < 0 && introLogoPlayed && !isPrintPdf && !prefersReducedMotion()) {
+          resetIntroLogoMotion();
+          return;
+        }
         if (targetIdx < 0 || targetIdx >= total || targetIdx === currentIdx) return;
 
         const fromSlide = slideSections[currentIdx];
@@ -1358,7 +1410,8 @@
 
           const dir = rawDragX < 0 ? 1 : -1;
           const targetIdx = idx + dir;
-          const hasNeighbor = targetIdx >= 0 && targetIdx < total;
+          const blockingIntroAdvance = idx === 0 && dir === 1 && canTriggerIntroLogo();
+          const hasNeighbor = !blockingIntroAdvance && targetIdx >= 0 && targetIdx < total;
 
           if (!hasNeighbor) {
             releaseNeighbor();
@@ -1480,7 +1533,16 @@
             Math.abs(vSlide) >= 0.35 &&
             Math.sign(vSlide) === Math.sign(dragX) &&
             Math.abs(dragX) >= 18;
-          const shouldCommit = Boolean(toSlide) && !cancelled && (fraction >= 0.20 || isFlick);
+          const shouldTriggerIntro =
+            !cancelled &&
+            gesture.startIndex === 0 &&
+            gesture.dx < 0 &&
+            canTriggerIntroLogo() &&
+            (Math.abs(gesture.dx) >= 48 || (vSlide <= -0.35 && Math.abs(gesture.dx) >= 18));
+          if (shouldTriggerIntro) {
+            triggerIntroLogoMotion();
+          }
+          const shouldCommit = !shouldTriggerIntro && Boolean(toSlide) && !cancelled && (fraction >= 0.20 || isFlick);
 
           gesture.activeSlide = null;
           gesture.neighborSlide = null;
@@ -1698,7 +1760,7 @@
         syncMobileNav(indexh);
         predecodeNearbySlides(indexh);
         if (indexh === 0) {
-          replayIntroLogoMotion();
+          resetIntroLogoMotion();
         }
       }
 
@@ -1714,7 +1776,7 @@
         syncLogo(ev.indexh);
         syncMobileNav(ev.indexh);
         if (ev.indexh === 0) {
-          replayIntroLogoMotion();
+          resetIntroLogoMotion();
         }
         setTimeout(() => predecodeNearbySlides(ev.indexh), 480);
         if (currentResponsive && ev.currentSlide) {

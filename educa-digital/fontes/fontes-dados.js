@@ -6,21 +6,21 @@ window.EDUCA_FONTES = {
   referencias: [
     {
       categoria: "Pesquisa",
-      orgao: "IBGE — PNAD Contínua TIC 2024 (UOL / Estadão, 2025)",
-      titulo: "78,1% das pessoas 60+ têm celular próprio (66,6% em 2019); 69,8% usam a internet.",
-      url: "economia.uol.com.br"
+      orgao: "IBGE — PNAD Contínua TIC 2024 (2025)",
+      titulo: "Idosos conectados saltaram de 6,5 mi (2016) para 24,5 mi (2024); 78,1% dos 60+ têm celular próprio.",
+      url: "ibge.gov.br"
     },
     {
       categoria: "Pesquisa",
       orgao: "Fundação Seade — Seade SP TIC (Agência SP, 2026)",
-      titulo: "82% das pessoas 60+ em SP já sofreram tentativas de golpes virtuais.",
+      titulo: "82% das pessoas 60+ em SP já sofreram tentativas de golpes virtuais (14.450 entrevistados).",
       url: "agenciasp.sp.gov.br"
     },
     {
-      categoria: "Pesquisa",
-      orgao: "EPE/Unifesp — Frontiers in Public Health (2026)",
-      titulo: "Registros policiais de fraudes digitais contra 60+ cresceram quase 21x entre 2019 e 2024.",
-      url: "dci.unifesp.br"
+      categoria: "Dados MT",
+      orgao: "20º Anuário FBSP / Sesp-MT (2026)",
+      titulo: "Mato Grosso teve 23.120 estelionatos eletrônicos em 2025 (4ª maior taxa do país: 593,8/100 mil hab.).",
+      url: "forumseguranca.org.br • sesp.mt.gov.br"
     },
     {
       categoria: "Pesquisa",
@@ -29,10 +29,10 @@ window.EDUCA_FONTES = {
       url: "silverguard.com.br"
     },
     {
-      categoria: "Imprensa",
-      orgao: "G1 • CNN Brasil",
-      titulo: "Manchetes reais sobre golpes do falso familiar, falsas centrais bancárias e fraudes contra idosos.",
-      url: "g1.globo.com • cnnbrasil.com.br"
+      categoria: "Imprensa MT",
+      orgao: "g1 MT • MPMT / Gaeco-MT • RDNews (2025–2026)",
+      titulo: "Casos reais de golpes pelo celular contra idosos em Sorriso, Cuiabá e Várzea Grande (mensagens, videochamadas e Pix).",
+      url: "g1.globo.com/mt • mpmt.mp.br"
     },
     {
       categoria: "Imagens",

@@ -63,31 +63,31 @@ window.EDUCA_PITCH_CONFIG = {
     }
   ],
 
-  // Manchetes reais verificadas com veículo para evidenciar a dor social
+  // Manchetes reais verificadas de Mato Grosso sobre golpes pelo celular contra idosos
   manchetes: [
     {
       veiculo: "G1",
-      secao: "Segurança Pública",
-      titulo: "Minas Gerais registra 120 golpes contra idosos por dia; veja os mais comuns",
-      destaque: "Recorrência diária de fraudes direcionadas à população 60+."
+      secao: "Mato Grosso · Mensagens e Videochamada",
+      titulo: "Falsa advogada é presa por enganar idosos em mensagens e aplicar golpes com supostos benefícios do INSS",
+      destaque: "Em Sorriso (MT), vítimas enviavam documentos e faziam videochamadas pelo celular (g1 MT, jul/2025)."
     },
     {
       veiculo: "G1",
-      secao: "Estelionato Digital",
-      titulo: "'Golpe do falso familiar': homem perde R$ 10 mil ao ajudar 'filho'",
-      destaque: "Urgência emocional via WhatsApp levando a transferências via Pix."
+      secao: "Cuiabá e Várzea Grande · Aplicativo Bancário",
+      titulo: "Falso advogado é preso por comandar grupo que aplicou golpes e furtou cerca de R$ 300 mil de idosos em MT",
+      destaque: "Operação Rábula (Polícia Civil de MT): fraudes eletrônicas via aplicativos bancários no celular de idosos (g1 MT, jul/2025)."
     },
     {
-      veiculo: "CNN Brasil",
-      secao: "Nacional",
-      titulo: "Operação mira esquema de golpes bancários contra idosos em SP",
-      destaque: "Falsas centrais e abordagens bancárias mirando aposentados."
+      veiculo: "MPMT · RDNews",
+      secao: "Cuiabá e Várzea Grande · Operação Falso Pix",
+      titulo: "Gaeco mira quadrilha de golpes contra idosos; R$ 10,8 milhões bloqueados",
+      destaque: "Perfis falsos em aplicativos de mensagens se passavam por familiares para induzir idosos a fazer transferências via Pix (MPMT/Gaeco-MT e RDNews, jul/2026)."
     },
     {
-      veiculo: "G1",
-      secao: "Economia & Fraudes",
-      titulo: "Veja como funcionava golpe contra idosos que movimentou mais de R$ 7 milhões",
-      destaque: "Quadrilhas organizadas explorando baixa familiaridade digital."
+      veiculo: "Diário de Cuiabá",
+      secao: "Mato Grosso · Engenharia Social",
+      titulo: "Golpes milionários fazem idosos virarem alvo preferencial",
+      destaque: "Investigação da Polícia Civil de MT aponta prejuízo acima de R$ 1 milhão contra idosa com prisão em Várzea Grande (ago/2026)."
     }
   ],
 
