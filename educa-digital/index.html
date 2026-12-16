@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" />
   <link rel="stylesheet" href="styles/pitch.css?v=30" />
+  <link rel="stylesheet" href="telas/telas-mockup.css?v=1" />
 </head>
 <body>
   <svg class="svg-filters" aria-hidden="true" width="0" height="0" focusable="false">
@@ -116,7 +117,7 @@
 
             <figure class="media-frame">
               <div class="web-stage">
-                <img src="telas/imagens/IMG-20261203-WA0043.jpg" alt="Tela inicial real do Educa+ Digital" decoding="async" fetchpriority="high" />
+                <div class="app-mock-slot" data-screen="capa-web" role="img" aria-label="Tela inicial real do Educa+ Digital"></div>
               </div>
               <figcaption class="img-caption">
                 Tela inicial real do Educa+ Digital • pré-teste interativo e acesso simplificado
@@ -268,7 +269,7 @@
 
             <figure class="media-frame">
               <div class="phone-stage">
-                <img id="tela0Img" src="telas/imagens/IMG-20261203-WA0033.jpg" alt="Tela real do Educa+ Digital" decoding="async" />
+                <div id="tela0Slot" class="app-mock-slot" data-screen="home-livre" role="img" aria-label="Tela real do Educa+ Digital: celular simulado"></div>
               </div>
               <figcaption class="img-caption" id="tela0Legenda">
                 Tela real do Educa+ Digital • celular simulado para treino seguro
@@ -291,8 +292,8 @@
           <div class="split--practice">
             <figure class="media-frame">
               <div class="dual-phone-stage">
-                <img src="telas/imagens/IMG-20261203-WA0031.jpg" alt="Tela real da trilha Segurança no Educa+ Digital" decoding="async" />
-                <img src="telas/imagens/IMG-20261203-WA0032.jpg" alt="Tela real da trilha Pix no Educa+ Digital" decoding="async" />
+                <div class="app-mock-slot" data-screen="trilha-seguranca" role="img" aria-label="Tela real da trilha Segurança no Educa+ Digital"></div>
+                <div class="app-mock-slot" data-screen="trilha-pix" role="img" aria-label="Tela real da trilha Pix no Educa+ Digital"></div>
               </div>
               <figcaption class="img-caption">
                 Telas reais do Educa+ Digital • trilhas guiadas de Segurança e Pix
@@ -335,8 +336,8 @@
           <div class="split--practice">
             <figure class="media-frame">
               <div class="dual-phone-stage">
-                <img src="telas/imagens/IMG-20261203-WA0035.jpg" alt="Tela real do Modo Livre: Uma mensagem do seu filho" decoding="async" />
-                <img src="telas/imagens/IMG-20261203-WA0027.jpg" alt="Tela real do WhatsApp simulado com golpe do falso filho" decoding="async" />
+                <div class="app-mock-slot" data-screen="modo-livre-historia" role="img" aria-label="Tela real do Modo Livre: Uma mensagem do seu filho"></div>
+                <div class="app-mock-slot" data-screen="whatsapp-simulado" role="img" aria-label="Tela real do WhatsApp simulado com golpe do falso filho"></div>
               </div>
               <figcaption class="img-caption">
                 Telas reais do Educa+ Digital • Modo Livre e WhatsApp simulado
@@ -379,7 +380,7 @@
           <div class="split--demo">
             <figure class="media-frame">
               <div class="phone-stage">
-                <img id="tela1Img" src="telas/imagens/IMG-20261203-WA0025.jpg" alt="Tela real da videochamada educativa com a LIA AI" decoding="async" />
+                <div id="tela1Slot" class="app-mock-slot" data-screen="lia-videochamada" role="img" aria-label="Tela real da videochamada educativa com a LIA AI"></div>
               </div>
               <figcaption class="img-caption" id="tela1Legenda">
                 Tela real do Educa+ Digital • videochamada educativa com a LIA AI
@@ -685,6 +686,7 @@
   <script src="config/apresentacao-config.js"></script>
   <script src="personas/personas-dados.js"></script>
   <script src="telas/telas-dados.js"></script>
+  <script src="telas/telas-render.js?v=1"></script>
   <script src="fontes/fontes-dados.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
@@ -777,11 +779,12 @@
 
       if (Array.isArray(window.EDUCA_TELAS)) {
         window.EDUCA_TELAS.forEach((tela, idx) => {
-          const img = document.getElementById(`tela${idx}Img`);
+          const slot = document.getElementById(`tela${idx}Slot`);
           const legenda = document.getElementById(`tela${idx}Legenda`);
-          if (img && tela.imagem) {
-            img.src = tela.imagem;
-            img.alt = tela.titulo || "Tela do Educa+ Digital";
+          if (slot && tela.screen && window.EDUCA_TELAS_RENDER?.builders?.[tela.screen]) {
+            slot.setAttribute("data-screen", tela.screen);
+            slot.setAttribute("aria-label", tela.titulo || "Tela do Educa+ Digital");
+            slot.innerHTML = window.EDUCA_TELAS_RENDER.builders[tela.screen]();
           }
           if (legenda && tela.legenda) {
             legenda.textContent = tela.legenda;
